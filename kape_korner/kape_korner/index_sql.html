@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kape Korner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="jquery.js"></script>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo-container">
+          <img src="kape.svg" alt="Kape Korner Logo" class="logo">
+          <h1 class="brand-name">Kape Korner</h1>
+        </div>
+       <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Products</a>
+        <a href="#contact">Contact</a>
+        <a id="loginBtn">Login</a>
+        <div class="cart-icon" id="cartIcon"> 🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+        </nav>
+      </div>
+
+    <div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Login</h2>
+        <form class="login-form" action="login.php" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content" style="width: 80%; max-width: 600px;">
+            <span class="close">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cartItems"></div>
+            <div id="cartTotal" style="text-align: right; margin-top: 20px; font-weight: bold;"></div>
+            <button id="checkoutBtn" style="width: 100%; padding: 10px; margin-top: 20px; background-color: #5C3A1B; color: white; border: none; border-radius: 5px; cursor: pointer;">Checkout</button>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Our Cafe</h1>
+            <p>Experience the best coffee in town</p>
+            <a href="#menu" class="cta-button">Explore Menu</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2>Our Categories</h2>
+        <div class="menu-grid">
+            <a href="milk.html" class="menu-item" onclick="openOrderModal('Okinawa', 59)">
+                <img src="Oki.svg" alt="Milk Tea">
+                <h3>Milk Tea</h3>
+                <p>Refreshing blend of tea and milk with customizable sweetness and toppings.</p>
+            </a>
+            <a href="icedcoffee.html" class="menu-item" onclick="openOrderModal('saltedCaramel', 59)">
+                <img src="saltedCaramel.svg" alt="Iced Coffee">
+                <h3>Iced Coffee/Latte</h3>
+                <p>Cool and energizing brews, perfect for coffee lovers on the go.</p>
+            </a>
+            <a href="frappe.html" class="menu-item" onclick="openOrderModal('Frappe', 59)">
+            <img src="CoffeeJ.svg" alt="Frappe">
+            <h3>Frappe</h3>
+            <p>Creamy, indulgent blended drinks with a coffee or chocolate base.</p>
+        </a>
+            <a href="fruit.html" class="menu-item">
+                <img src="greenApp.svg" alt="Fruit Tea">
+                <h3>Fruit Tea</h3>
+                <p>Light and fruity tea drinks made with natural flavors and real fruit bits.</p>
+            </a>
+            <a href="chicken.html" class="menu-item">
+                <img src="Cwings.svg" alt="Chicken Wings">
+                <h3>Chicken Wings</h3>
+                <p>Flavorful wings in various savory or spicy sauces—perfect for sharing!</p>
+            </a>
+            <a href="silog.html" class="menu-item">
+                <img src="bursilog.svg" alt="Silog">
+                <h3>Silog Series</h3>
+                <p>Classic Filipino rice meals served with egg and your choice of meat.</p>
+            </a>
+            <a href="snacks.html" class="menu-item">
+                <img src="hotdogOver.svg" alt="Snacks">
+                <h3>Snacks</h3>
+                <p>Tasty treats like fries, hotdogs, and quick bites to satisfy your cravings.</p>
+            </a>
+            <a href="addons.html" class="menu-item">
+                <img src="addons.svg" alt="Add-ons">
+                <h3>Add-ons</h3>
+                <p>Extra flavors, pearls, sinkers, and more to customize your drinks and meals.</p>
+            </a>
+        </div>
+    </section>
+
+    <div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Place Your Order</h2>
+        <form id="orderForm" action="place_order.php" method="POST">
+            <input type="hidden" name="user_id" value="1">
+            <input type="text" name="item_name" id="orderItemName" placeholder="Item Name" required readonly>
+            <select name="size" required>
+                <option value="16oz">16oz</option>
+                <option value="22oz">22oz</option>
+            </select>
+            <input type="number" name="price" id="orderPrice" placeholder="Price" required readonly>
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+</div>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Our Story & Mission</h2>
+                <p>At Kape Korner, we take pride in being the go-to spot for freshly brewed coffee, creamy milk tea, hearty rice meals, and delectable snacks. Nestled comfortably in your neighborhood, we offer a warm and welcoming atmosphere where everyone can relax and enjoy good food and great company.</p>
+            </div>
+            <div class="about-image">
+                <img src="cafe-mission.png" alt="Cafe Interior" class="about-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+         <div class="social-media">
+        <a href="https://www.facebook.com/share/1CRV73UbCD/" target="_blank">
+            <img src="images/fb.png" alt="Facebook" class="social-icon">
+        </a>
+        <a href="https://www.instagram.com/kapekorner_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+            <img src="images/ig.png" alt="Instagram" class="social-icon">
+        </a>
+        <a href="https://www.tiktok.com/@kapekorner?is_from_webapp=1&sender_device=pc" target="_blank">
+            <img src="images/tt.png" alt="TikTok" class="social-icon">
+        </a>
+    </div>
+        <div class="newsletter">
+    <h3>Stay Updated</h3>
+    <p>Subscribe to our newsletter for promotions and updates</p>
+    <form id="newsletterForm">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+    </form>
+</div>
+        <p>Visit us at: Bagbaguin RD, Valenzuela, Philippines</p>
+        <p>Phone: 0977 348 5866</p>
+
+    </section>
+
+    <!-- Chat Button -->
+    <div class="chat-btn" id="chatBtn">
+        <span>💬 Chat with Us</span>
+    </div>
+
+    <!-- Chat Modal -->
+<div id="chatModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <span class="close">&times;</span>
+        <h2>Chat with Us</h2>
+        <div id="chatMessages" style="max-height: 300px; overflow-y: auto; margin-bottom: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background-color: #fff;"></div>
+        <div class="form-group">
+            <textarea id="chatInput" placeholder="Type your message here..." rows="3" required></textarea>
+        </div>
+        <button id="sendChatBtn" class="submit-btn">Send</button>
+    </div>
+</div>
+
+
+    <script>
+$(document).ready(function() {
+    // Show Login Modal
+    $('#loginBtn').click(function() {
+        $('#loginModal').fadeIn();
+    });
+
+    // Show Cart Modal
+    $('#cartIcon').click(function() {
+        $('#cartModal').fadeIn();
+    });
+
+    // Show Chat Modal
+    $('#chatBtn').click(function() {
+        $('#chatModal').fadeIn();
+    });
+
+    // Close Modals
+    $('.close').click(function() {
+        $('.modal').fadeOut();
+    });
+
+    // Close Modals When Clicking Outside
+    $(window).click(function(e) {
+        if ($(e.target).hasClass('modal')) {
+            $('.modal').fadeOut();
+        }
+    });
+
+    // Dummy cart data for demo
+    let cartItems = [
+        { name: 'Caramel Latte', price: 120 },
+        { name: 'Chicken Wings', price: 150 }
+    ];
+
+    // Render cart
+    function updateCart() {
+        let $cartItems = $('#cartItems');
+        let $cartTotal = $('#cartTotal');
+        $cartItems.empty();
+        let total = 0;
+        
+        // Load from localStorage
+        const savedCart = localStorage.getItem('cart');
+        cartItems = savedCart ? JSON.parse(savedCart) : [];
+        
+        if (cartItems.length === 0) {
+            $cartItems.append('<p>Your cart is empty</p>');
+        } else {
+            cartItems.forEach((item, index) => {
+                $cartItems.append(`
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <p>${item.name} - ${item.price}</p>
+                            ${item.size ? `<small>Size: ${item.size}</small>` : ''}
+                        </div>
+                        <button class="remove-item" data-index="${index}">×</button>
+                    </div>
+                `);
+                total += parseInt(item.price.replace('₱', ''));
+            });
+            
+            // Add remove item functionality
+            $('.remove-item').click(function() {
+                const index = $(this).data('index');
+                cartItems.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cartItems));
+                updateCart();
+            });
+        }
+        
+        $('#cartCount').text(cartItems.length);
+        $cartTotal.text('Total: ₱' + total);
+    }
+
+    updateCart(); // Initialize cart display
+
+    $('.login-form').submit(function(e) {
+        e.preventDefault();
+        alert('Logged in!');
+        $('#loginModal').fadeOut();
+    });
+
+    $('#checkoutBtn').click(function() {
+        alert('Proceeding to checkout!');
+        $('#cartModal').fadeOut();
+    });
+
+    // Chat functionality
+    $('#sendChatBtn').click(function() {
+        const message = $('#chatInput').val();
+        if (message.trim() !== '') {
+            $('#chatMessages').append(`<div class="chat-message"><strong>You:</strong> ${message}</div>`);
+            $('#chatInput').val(''); // Clear input
+            // Here you would typically send the message to the server
+            alert('Message sent!'); // For demo purposes
+        }
+    });
+});
+</script>
+
+<!-- Feedback Modal -->
+<div id="feedbackModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <span class="close">&times;</span>
+        <h2>We Value Your Feedback</h2>
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="feedbackName">Name (optional)</label>
+                <input type="text" id="feedbackName" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label for="feedbackEmail">Email (optional)</label>
+                <input type="email" id="feedbackEmail" placeholder="Your email">
+            </div>
+            <div class="form-group">
+                <label for="feedbackRating">Rating</label>
+                <div class="star-rating">
+                    <span class="star" data-rating="1">☆</span>
+                    <span class="star" data-rating="2">☆</span>
+                    <span class="star" data-rating="3">☆</span>
+                    <span class="star" data-rating="4">☆</span>
+                    <span class="star" data-rating="5">☆</span>
+                </div>
+                <input type="hidden" id="feedbackRating" value="0">
+            </div>
+            <div class="form-group">
+                <label for="feedbackMessage">Your Feedback</label>
+                <textarea id="feedbackMessage" rows="5" placeholder="What did you think of your experience?" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+
+<!-- Feedback Button (fixed position) -->
+<div class="feedback-btn" id="feedbackBtn">
+    <span>💬 Feedback</span>
+</div>
+
+<footer>
+    <h3>&copy; 2025 Kape Korner. All Rights Reserved.</h3>
+</footer>
+</body>
+</html>

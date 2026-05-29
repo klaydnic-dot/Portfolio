@@ -1,0 +1,219 @@
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #F5E8D4;
+      color: #2A2118;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;;
+      margin: auto;
+      gap: 20px;
+      justify-content: center;
+      margin: auto;
+      padding: 0 40px;
+      flex-wrap: wrap;
+    }
+
+    .menu-grid {
+      flex: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .menu-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #4e342e; 
+      margin: 40px 0 20px;
+      border-left: 6px solid #a1887f; 
+      padding-left: 12px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .item-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .item-card:hover {
+      transform: scale(1.02);
+    }
+
+    .item-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .item-card h3 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+      color: #5C3A1B;
+    }
+
+    .detail-panel {
+      flex: 1; 
+      max-width: 500px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      word-wrap: break-word;
+    }
+
+    .detail-panel img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .detail-panel h2 {
+      color: #5C3A1B;
+    }
+
+    .price {
+      margin: 10px 0;
+      font-size: 16px;
+      color: #444;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .size-selector {
+      margin: 15px 0;
+    }
+
+    .size-selector button {
+      padding: 5px 10px;
+      margin-right: 5px;
+      background-color: #F5E8D4;
+      border: 1px solid #5C3A1B;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .size-selector button.active {
+      background-color: #5C3A1B;
+      color: white;
+    }
+
+    .add-to-cart {
+      padding: 10px 20px;
+      background-color: #5C3A1B;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add-to-cart:hover {
+      background-color: #7B4C2D;
+    }
+
+    .back-btn {
+      display: block;
+      width: fit-content;
+      margin: 30px auto 0;
+      padding: 10px 20px;
+      text-align: center;
+      text-decoration: none;
+      background-color: #5C3A1B;
+      color: white;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .back-btn:hover {
+      background-color: #7B4C2D;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .detail-panel {
+        max-width: 100%;
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    ul.ingredients, ul.allergens {
+        padding-left: 20px;
+        margin-top: 5px;
+        }
+
+        ul.ingredients li, ul.allergens li {
+        margin-bottom: 3px;
+        }
+    /* Force vertical layout on narrow screens */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .item-card {
+    width: 90%; /* stack with full width */
+    max-width: 300px;
+  }
+
+  .detail-panel {
+    width: 90%;
+    max-width: 100%;
+    margin-top: 20px;
+  }
+
+  .detail-panel img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+  }
+
+  .back-btn {
+    width: 100%;
+    font-size: 14px;
+  }
+}

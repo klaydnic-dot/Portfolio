@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kape Korner - Silog Series</title>
+  <link rel="stylesheet" href="categories.css">
+  <link rel="stylesheet" href="silog.css">
+  <script src="jquery.js"></script>
+  
+</head>
+<body>
+
+  <h1>Kape Korner - Silog Series</h1>
+
+  <div class="container">
+    <div class="menu-grid" id="menuGrid">
+
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <h2>Select a Silog Meal</h2>
+      <p class="price">Prices will show here</p>
+      <div class="rice-options" id="riceOptions" style="display: none;">
+        <button data-rice="garlic">Garlic Rice</button>
+        <button data-rice="plain">Plain Rice</button>
+        <button data-rice="half">Half Rice</button>
+      </div>
+      <p class="description">Click an item on the left to see details.</p>
+      <ul class="ingredients" style="display: none;"></ul>
+      <ul class="allergens" style="display: none;"></ul>
+      <button class="add-to-cart" id="addToCart" style="display: none;">Add to Cart</button>
+    </div>
+  </div>
+
+  <a href="index.html#menu" class="back-btn">← Back to Categories</a>
+  
+  <script>
+    // Product data
+    const silogMeals = [
+      {
+        id: 'sl1',
+        name: 'Hotsilog',
+        price: 59,
+        description: 'Childhood nostalgia on a plate! Sweet, smoky pork or chicken hotdogs, pan-seared until blistered, served with garlic rice and a fried egg. Simple, comforting, and always a crowd-pleaser.',
+        ingredients: [
+          "Hotdog (pork or chicken)",
+          "Garlic rice",
+          "Fried egg",
+          "Atchara (pickled papaya)",
+          "Tomato slices"
+        ],
+        allergens: [
+          "Pork/Chicken",
+          "Egg",
+          "Gluten (in hotdogs)",
+          "Soy"
+        ],
+        image: 'images/hotsilog.svg'
+      },
+      {
+        id: 'sl2',
+        name: 'Hamsilog',
+        price: 69,
+        description: 'A delicious twist featuring sweet and smoky "hamonado" (honey-glazed ham) or savory "ham steak", grilled to perfection.',
+        ingredients: [
+          "Honey-glazed ham",
+          "Garlic rice",
+          "Fried egg",
+          "Cucumber slices",
+          "Tomato"
+        ],
+        allergens: [
+          "Pork",
+          "Egg",
+          "Honey",
+          "Soy"
+        ],
+        image: 'images/hamsilog.svg'
+      },
+      {
+        id: 'sl3',
+        name: 'Burgersilog',
+        price: 69,
+        description: 'A fusion of classic "silog" and all-American comfort! Sink your teeth into a juicy beef patty infused with onions, garlic, and spices.',
+        ingredients: [
+          "Beef patty",
+          "Garlic rice",
+          "Fried egg",
+          "Caramelized onions",
+          "Cheese (optional)"
+        ],
+        allergens: [
+          "Beef",
+          "Egg",
+          "Dairy (if cheese added)",
+          "Gluten (in bun if included)"
+        ],
+        image: 'images/bursilog.svg'
+      },
+      {
+        id: 'sl4',
+        name: 'Longsilog',
+        price: 69,
+        description: 'Juicy, garlicky "LONGGANISA" (Filipino sausage) pan-fried until slightly crisp on the edges.',
+        ingredients: [
+          "Longganisa sausage",
+          "Garlic rice",
+          "Fried egg",
+          "Vinegar dipping sauce",
+          "Atchara"
+        ],
+        allergens: [
+          "Pork",
+          "Egg",
+          "Garlic",
+          "Vinegar"
+        ],
+        image: 'images/longsilog.svg'
+      },
+      {
+        id: 'sl5',
+        name: 'Tocilog',
+        price: 79,
+        description: 'Sweet and sticky pork "TOCINO", cured in annatto and brown sugar for its signature reddish hue.',
+        ingredients: [
+          "Pork tocino",
+          "Garlic rice",
+          "Fried egg",
+          "Atchara",
+          "Tomato slices"
+        ],
+        allergens: [
+          "Pork",
+          "Egg",
+          "Annatto",
+          "Soy"
+        ],
+        image: 'images/tocilog.svg'
+      },
+      {
+        id: 'sl6',
+        name: 'Hungarsilog',
+        price: 79,
+        description: 'Inspired by Hungarian sausage ("Hungarian longganisa"), this version brings a slightly spicy, paprika-infused flavor to your plate.',
+        ingredients: [
+          "Hungarian sausage",
+          "Garlic rice",
+          "Fried egg",
+          "Paprika seasoning",
+          "Pickles"
+        ],
+        allergens: [
+          "Pork",
+          "Egg",
+          "Spices"
+        ],
+        image: 'images/hungarSilog.svg'
+      },
+      {
+        id: 'sl7',
+        name: 'Tapsilog',
+        price: 89,
+        description: 'Tender, thinly sliced beef "TAPA" marinated in soy sauce, calamansi, and garlic.',
+        ingredients: [
+          "Beef tapa",
+          "Garlic rice",
+          "Fried egg",
+          "Calamansi",
+          "Soy sauce marinade"
+        ],
+        allergens: [
+          "Beef",
+          "Egg",
+          "Soy",
+          "Citrus (calamansi)"
+        ],
+        image: 'images/tapsilog.svg'
+      },
+      {
+        id: 'sl8',
+        name: 'Porksilog',
+        price: 89,
+        description: 'Succulent, pan-fried pork chops marinated in soy sauce, calamansi, and pepper.',
+        ingredients: [
+          "Pork chop",
+          "Garlic rice",
+          "Fried egg",
+          "Soy-calamansi marinade",
+          "Pepper"
+        ],
+        allergens: [
+          "Pork",
+          "Egg",
+          "Soy",
+          "Citrus (calamansi)"
+        ],
+        image: 'images/porksilog.svg'
+      }
+    ];
+
+    const riceOptions = [
+      {
+        id: 'rice1',
+        name: 'Fried Rice',
+        price: 18,
+        description: 'Garlic fried rice',
+        ingredients: [
+          "Rice",
+          "Garlic",
+          "Oil",
+          "Salt"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/friedrice.svg'
+      },
+      {
+        id: 'rice2',
+        name: 'Plain Rice',
+        price: 15,
+        description: 'Steamed white rice',
+        ingredients: [
+          "Rice",
+          "Water"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/plainrice.svg'
+      },
+      {
+        id: 'rice3',
+        name: 'Half Rice',
+        price: 8,
+        description: 'Half portion of rice',
+        ingredients: [
+          "Rice",
+          "Water"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/halfrice.svg'
+      }
+    ];
+
+    // DOM elements
+    const menuGrid = document.getElementById('menuGrid');
+    const detailPanel = document.getElementById('detailPanel');
+    const riceOptionsEl = document.getElementById('riceOptions');
+    const addToCartBtn = document.getElementById('addToCart');
+    
+    // Current selected item
+    let selectedItem = null;
+    let selectedRice = 'garlic';
+
+    // Populate menu grid
+    silogMeals.forEach(meal => createCard(meal));
+    riceOptions.forEach(rice => createCard(rice));
+
+    // Create card function
+    function createCard(item) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p class="price">₱${item.price}</p>
+      `;
+      card.addEventListener('click', () => showItemDetails(item));
+      menuGrid.appendChild(card);
+    }
+
+    // Show item details
+    function showItemDetails(item) {
+      selectedItem = item;
+      
+      const isRice = item.id.startsWith('rice');
+      
+      if (!isRice) {
+        detailPanel.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <h2>${item.name}</h2>
+          <div class="rice-options" id="riceOptions">
+            <button data-rice="garlic" class="active">Garlic Rice - ₱${item.price}</button>
+            <button data-rice="plain">Plain Rice - ₱${item.price - 5}</button>
+            <button data-rice="half">Half Rice - ₱${item.price - 10}</button>
+          </div>
+          <p class="description">${item.description}</p>
+          <ul class="ingredients"><strong>Ingredients:</strong> ${
+            item.ingredients.map(ing => `<li>${ing}</li>`).join('')
+          }</ul>
+          <ul class="allergens"><strong>Allergens:</strong> ${
+            item.allergens.map(al => `<li>${al}</li>`).join('')
+          }</ul>
+          <button class="add-to-cart" id="addToCart">Add to Cart - ₱${item.price}</button>
+        `;
+        
+        // Add event listeners to rice buttons
+        document.querySelectorAll('#riceOptions button').forEach(button => {
+          button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            document.querySelectorAll('#riceOptions button').forEach(btn => {
+              btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Update selected rice
+            selectedRice = this.dataset.rice;
+            
+            // Update price based on rice selection
+            let price = item.price;
+            if (selectedRice === 'plain') price -= 5;
+            if (selectedRice === 'half') price -= 10;
+            
+            // Update add to cart button price
+            document.getElementById('addToCart').textContent = 
+              `Add to Cart - ₱${price}`;
+          });
+        });
+      } else {
+        // For rice items
+        detailPanel.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <h2>${item.name}</h2>
+          <p class="price">₱${item.price}</p>
+          <p class="description">${item.description}</p>
+          <ul class="ingredients"><strong>Ingredients:</strong> ${
+            item.ingredients.map(ing => `<li>${ing}</li>`).join('')
+          }</ul>
+          <ul class="allergens"><strong>Allergens:</strong> ${
+            item.allergens.map(al => `<li>${al}</li>`).join('')
+          }</ul>
+          <button class="add-to-cart" id="addToCart">Add to Cart - ₱${item.price}</button>
+        `;
+      }
+      
+      // Add to cart button
+      document.getElementById('addToCart').addEventListener('click', addToCart);
+    }
+
+    // Add to cart function
+    function addToCart() {
+      if (!selectedItem) return;
+      
+      const isRice = selectedItem.id.startsWith('rice');
+      
+      const cartItem = {
+        id: isRice ? selectedItem.id : `${selectedItem.id}-${selectedRice}`,
+        name: isRice ? selectedItem.name : `${selectedItem.name} (${selectedRice} rice)`,
+        price: isRice ? `₱${selectedItem.price}` : 
+               selectedRice === 'plain' ? `₱${selectedItem.price - 5}` :
+               selectedRice === 'half' ? `₱${selectedItem.price - 10}` : `₱${selectedItem.price}`,
+        image: selectedItem.image
+      };
+      
+      // Get existing cart from localStorage or create new one
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      // Check if item already exists in cart
+      const existingItemIndex = cart.findIndex(item => item.id === cartItem.id);
+      
+      if (existingItemIndex >= 0) {
+        // Item exists, you could update quantity here if needed
+        alert('This item is already in your cart!');
+      } else {
+        // Add new item to cart
+        cart.push(cartItem);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`${cartItem.name} added to cart!`);
+        
+        // Update cart count in parent window
+        if (window.opener) {
+          window.opener.postMessage({type: 'cartUpdate', count: cart.length}, '*');
+        }
+      }
+    }
+
+    // jQuery for animations
+    $(document).ready(function() {
+      $('.item-card').hover(
+        function() {
+          $(this).css('transform', 'scale(1.02)');
+        },
+        function() {
+          $(this).css('transform', 'scale(1)');
+        }
+      );
+    });
+
+    // Listen for messages from parent window (for cart updates)
+    window.addEventListener('message', function(event) {
+      if (event.data.type === 'cartUpdate') {
+        // You could update something here if needed
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+
+    .rice-options {
+      margin: 15px 0;
+    }
+    
+    .rice-options button {
+      padding: 8px 15px;
+      margin-right: 8px;
+      background-color: #F5E8D4;
+      border: 1px solid #5C3A1B;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .rice-options button.active {
+      background-color: #5C3A1B;
+      color: white;
+    }

@@ -1,0 +1,23 @@
+
+    .size-selector button {
+      padding: 8px 15px;
+      margin-right: 8px;
+      background-color: #F5E8D4;
+      border: 1px solid #5C3A1B;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .size-selector button.active {
+      background-color: #5C3A1B;
+      color: white;
+    }
+    
+    .coffee-type {
+      font-weight: bold;
+      color: #5C3A1B;
+      margin: 10px 0;
+      font-size: 18px;
+    }
+  

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swiftie Sounds | Escape Into Every Era</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #fff0f5; color: #333; scroll-behavior: smooth; }
+
+    nav {
+      background: linear-gradient(90deg, #ff77aa, #c974b4);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    nav h1 {
+      color: white;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #240046;
+    }
+
+    .cart-nav-btn {
+      background: #240046;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.3s;
+    }
+    .cart-nav-btn:hover {
+      background: #44007d;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://i.pinimg.com/originals/c6/71/6c/c6716c2437c0d83cd90a0b5eb776bff1.jpg') center/cover no-repeat;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero h2 {
+      font-size: 56px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 2px 4px 8px rgba(0,0,0,0.6);
+    }
+    .hero p {
+      font-size: 20px;
+      max-width: 650px;
+      margin-bottom: 30px;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.6);
+      line-height: 1.5;
+    }
+    .hero-btn {
+      padding: 14px 32px;
+      background: #ff77aa;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(255, 119, 170, 0.4);
+      transition: transform 0.3s, background-color 0.3s;
+    }
+    .hero-btn:hover {
+      background: #e05e90;
+      transform: translateY(-3px);
+    }
+
+    .features {
+      padding: 60px 20px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .features-title {
+      font-size: 32px;
+      color: #240046;
+      margin-bottom: 40px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      padding: 30px 20px;
+      background: #fff0f5;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    .feature-card .icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+    .feature-card h3 {
+      font-size: 20px;
+      color: #c974b4;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 50px 20px;
+      background: #ffe6f0;
+    }
+    .intro p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .main-layout {
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+    @media (min-width: 992px) {
+      .main-layout {
+        grid-template-columns: 3fr 1fr;
+      }
+    }
+
+    .albums {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .album {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .album:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.12);
+    }
+    .album-img-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: #eee;
+      cursor: pointer;
+    }
+    .album img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .info {
+      padding: 20px 15px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+    .info h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #240046;
+      cursor: pointer;
+    }
+    .info h3:hover {
+      color: #c94dd9;
+    }
+    .price {
+      font-weight: 700;
+      color: #b92bc5;
+      margin-bottom: 15px;
+      display: block;
+      font-size: 16px;
+    }
+    .action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info button {
+      padding: 10px 16px;
+      background: #c94dd9;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .info button:hover {
+      background: #a43ca7;
+    }
+    .info .details-btn {
+      background: #f0f0f0;
+      color: #555;
+    }
+    .info .details-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .sidebar-cart {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+    .sidebar-cart h2 {
+      margin-bottom: 15px;
+      color: #c974b4;
+      border-bottom: 2px solid #ffe6f0;
+      padding-bottom: 5px;
+      font-size: 22px;
+    }
+    .cart-items {
+      max-height: 320px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #eee;
+    }
+    .cart-item-details h4 {
+      font-size: 14px;
+      color: #333;
+    }
+    .cart-item-details span {
+      font-size: 12px;
+      color: #777;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #ff4d4d;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 0 5px;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-size: 18px;
+      border-top: 2px solid #f5f5f5;
+      padding-top: 15px;
+    }
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      background: #240046;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    .checkout-btn:hover {
+      background: #3c006f;
+    }
+
+    .about {
+      padding: 60px 20px;
+      max-width: 850px;
+      margin: auto;
+    }
+    #about h2 { font-size: 32px; margin-bottom: 20px; text-align: center; color: #240046; }
+    #about h3 { font-size: 22px; margin-top: 35px; margin-bottom: 12px; color: #c974b4; }
+    #about p { margin-bottom: 16px; line-height: 1.7; text-align: justify; color: #444; }
+
+    .comments-section {
+      background: white;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+    }
+    .comments-section h2 {
+      margin-bottom: 20px;
+      color: #c974b4;
+    }
+    .comment-form {
+      margin-bottom: 35px;
+    }
+    .comment-form textarea {
+      width: 100%;
+      height: 100px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      resize: none;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .comment-form input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .comment-form button {
+      padding: 12px 24px;
+      background: #ff77aa;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .comment-form button:hover {
+      background: #e05e90;
+    }
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .comment-item {
+      background: #fff0f5;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 5px solid #c974b4;
+    }
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #240046;
+    }
+    .comment-date {
+      font-weight: normal;
+      color: #888;
+      font-size: 12px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .modal-content h3 {
+      margin-bottom: 15px;
+      color: #240046;
+      font-size: 22px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn-secondary {
+      background: #eee;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-primary {
+      background: #c94dd9;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Product Details Specific Modal View Override */
+    .details-modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .details-meta-pill {
+      display: inline-block;
+      background: #ffe6f0;
+      color: #b92bc5;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .details-story {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+      text-align: justify;
+    }
+    .details-tracks-heading {
+      font-weight: bold;
+      font-size: 14px;
+      margin-top: 5px;
+      color: #240046;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 3px;
+    }
+    .details-tracks-list {
+      font-size: 13px;
+      color: #666;
+      font-style: italic;
+      padding-left: 15px;
+    }
+
+    .receipt-container {
+      display: none;
+      background: #fff;
+      border: 2px dashed #333;
+      padding: 30px;
+      max-width: 550px;
+      margin: 40px auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      color: #000;
+    }
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed #000;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    .receipt-header h2 {
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .receipt-items-list {
+      border-bottom: 1px dashed #000;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+    .receipt-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+      border-bottom: 2px dashed #000;
+      padding-bottom: 15px;
+    }
+    .receipt-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #c974b4;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 38px; }
+      .hero p { font-size: 16px; }
+      nav { flex-direction: column; gap: 12px; text-align: center; }
+      nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; }
+      nav ul li { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Swiftie Sounds</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#shop-layout">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><button class="cart-nav-btn" onclick="scrollToCart()">🛒 Cart (<span id="cart-count">0</span>)</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="home">
+    <h2>Escape Into Every Era</h2>
+    <p>From the acoustic country roots of her debut to the stellar cinematic pop configurations of her chart-topping re-recordings. Own a permanent physical memory of the lyricism that shaped a generation.</p>
+    <a href="#shop-layout" class="hero-btn">Explore The Store</a>
+  </header>
+
+  <section class="features" id="features">
+    <h2 class="features-title">Why Authentic Swifties Choose Us</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">📀</div>
+        <h3>Official Pressings</h3>
+        <p>Every single album option is precision sourced, guaranteeing crisp acoustic playback and perfect artwork displays.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📦</div>
+        <h3>Secure Era Shipping</h3>
+        <p>Custom double-boxed parcel systems safely protect your gorgeous jewel cases and beautiful gatefolds from structural damage.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">✨</div>
+        <h3>Exclusive Collectibles</h3>
+        <p>Gain access to authentic limited-batch restocks, custom lyric booklets, and beautiful collector editions items.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <p>Welcome to <strong>Swiftie Sounds</strong> – the premium music platform curated explicitly for Taylor Swift enthusiasts. Below is our accurate comprehensive chronological series of her iconic studio discography. Complete your catalog checklist today!</p>
+  </section>
+
+  <div class="main-layout" id="shop-layout">
+    
+    <section class="albums" id="albums">
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(0)"><img src="1.jpg" alt="Taylor Swift"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(0)">Taylor Swift (Debut)</h3>
+          <span class="price">₱499</span>
+          <div class="action-row">
+            <button onclick="addToCart('Taylor Swift (Debut)', 499)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(0)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(1)"><img src="2.jpg" alt="Fearless"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(1)">Fearless (Original)</h3>
+          <span class="price">₱499</span>
+          <div class="action-row">
+            <button onclick="addToCart('Fearless (Original)', 499)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(1)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(2)"><img src="3.jpg" alt="Speak Now"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(2)">Speak Now (Original)</h3>
+          <span class="price">₱499</span>
+          <div class="action-row">
+            <button onclick="addToCart('Speak Now (Original)', 499)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(2)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(3)"><img src="4.jpg" alt="Red"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(3)">Red (Original)</h3>
+          <span class="price">₱499</span>
+          <div class="action-row">
+            <button onclick="addToCart('Red (Original)', 499)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(3)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(4)"><img src="5.jpg" alt="1989"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(4)">1989 (Original)</h3>
+          <span class="price">₱499</span>
+          <div class="action-row">
+            <button onclick="addToCart('1989 (Original)', 499)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(4)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(5)"><img src="6.jpg" alt="reputation"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(5)">reputation</h3>
+          <span class="price">₱599</span>
+          <div class="action-row">
+            <button onclick="addToCart('reputation', 599)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(5)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(6)"><img src="7.jpg" alt="Lover"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(6)">Lover</h3>
+          <span class="price">₱599</span>
+          <div class="action-row">
+            <button onclick="addToCart('Lover', 599)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(6)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(7)"><img src="8.jpg" alt="folklore"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(7)">folklore</h3>
+          <span class="price">₱649</span>
+          <div class="action-row">
+            <button onclick="addToCart('folklore', 649)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(7)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(8)"><img src="9.jpg" alt="evermore"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(8)">evermore</h3>
+          <span class="price">₱649</span>
+          <div class="action-row">
+            <button onclick="addToCart('evermore', 649)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(8)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(9)"><img src="10.jpg" alt="Midnights"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(9)">Midnights</h3>
+          <span class="price">₱649</span>
+          <div class="action-row">
+            <button onclick="addToCart('Midnights', 649)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(9)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(10)"><img src="11.jpg" alt="The Tortured Poets Department"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(10)">The Tortured Poets Department</h3>
+          <span class="price">₱699</span>
+          <div class="action-row">
+            <button onclick="addToCart('The Tortured Poets Department', 699)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(10)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(11)"><img src="12.jpg" alt="The Life of a Showgirl"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(11)">The Life of a Showgirl</h3>
+          <span class="price">₱549</span>
+          <div class="action-row">
+            <button onclick="addToCart('The Life of a Showgirl', 549)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(11)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(12)"><img src="13.jpg" alt="Fearless Taylor's Version"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(12)">Fearless (Taylor's Version)</h3>
+          <span class="price">₱599</span>
+          <div class="action-row">
+            <button onclick="addToCart('Fearless (Taylor\'s Version)', 599)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(12)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(13)"><img src="14.jpg" alt="Speak Now Taylor's Version"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(13)">Speak Now (Taylor's Version)</h3>
+          <span class="price">₱599</span>
+          <div class="action-row">
+            <button onclick="addToCart('Speak Now (Taylor\'s Version)', 599)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(13)">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="album">
+        <div class="album-img-wrapper" onclick="openDetailsModal(14)"><img src="15.jpg" alt="1989 Taylor's Version"></div>
+        <div class="info">
+          <h3 onclick="openDetailsModal(14)">1989 (Taylor's Version)</h3>
+          <span class="price">₱599</span>
+          <div class="action-row">
+            <button onclick="addToCart('1989 (Taylor\'s Version)', 599)">Add to Cart</button>
+            <button class="details-btn" onclick="openDetailsModal(14)">View Details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar-cart" id="cart-container">
+      <h2>Your Cart</h2>
+      <div class="cart-items" id="cart-items">
+        <p style="color: #888; text-align: center; padding-top: 20px;">Your cart is empty.</p>
+      </div>
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">₱0</span>
+      </div>
+      <button class="checkout-btn" onclick="openPaymentModal()">Proceed to Payment</button>
+    </aside>
+
+  </div>
+
+  <section class="receipt-container" id="receipt-section">
+    <div class="receipt-header">
+      <h2>SWIFTIE SOUNDS OFFICIAL RECEIPT</h2>
+      <p style="font-size: 12px; color: #555; margin-top: 5px;">Thank you for supporting real music!</p>
+    </div>
+    <div class="receipt-row">
+      <strong>Transaction ID:</strong>
+      <span id="receipt-tx-id">#SS-982173</span>
+    </div>
+    <div class="receipt-row">
+      <strong>Date:</strong>
+      <span id="receipt-date">May 26, 2026</span>
+    </div>
+    <div class="receipt-row">
+      <strong>Customer Name:</strong>
+      <span id="receipt-client-name">Juan Dela Cruz</span>
+    </div>
+    <div class="receipt-row" style="margin-bottom: 15px;">
+      <strong>Shipping Address:</strong>
+      <span id="receipt-address">Valenzuela, Metro Manila</span>
+    </div>
+    
+    <div style="font-weight: bold; margin-bottom: 8px; font-size: 14px; border-top: 1px solid #000; padding-top: 10px;">ORDER DETAILS:</div>
+    <div class="receipt-items-list" id="receipt-items-output"></div>
+    
+    <div class="receipt-row">
+      <span>Subtotal:</span>
+      <span id="receipt-subtotal">₱0</span>
+    </div>
+    <div class="receipt-row">
+      <span>Shipping Fee:</span>
+      <span style="color: green; font-weight: bold;">FREE</span>
+    </div>
+    <div class="receipt-row">
+      <strong>Payment Gateway:</strong>
+      <span id="receipt-pay-method">GCash</span>
+    </div>
+    <div class="receipt-total-row">
+      <span>TOTAL AMOUNT PAID:</span>
+      <span id="receipt-final-total">₱0</span>
+    </div>
+    <div class="receipt-footer">
+      <p>"Long live all the magic we made."</p>
+      <p style="font-size: 11px; margin-top: 10px; color: #444;">A structured confirmation email has been logged to our systems.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Swiftie Sounds</h2>
+    <p><strong>Swiftie Sounds</strong> is not just a website – it’s a tribute to the iconic and ever-evolving artistry of Taylor Swift. Whether you’ve been a fan since "Tim McGraw" or just discovered her latest hits, this site is dedicated to all Swifties who live, breathe, and sing Taylor’s songs.</p>
+    <p>Here at <strong>Swiftie Sounds</strong>, we offer a curated collection of all of Taylor's albums, available in various formats — from the country-tinged beginnings of her self-titled album to the experimental vibes of "Folklore" and "Evermore." With each era, Taylor has shown her growth not only as a songwriter but also as a voice that resonates with generations. Whether it’s love, heartbreak, or personal reinvention, Taylor's lyrics capture emotions like no other artist.</p>
+    <h3>Why Swiftie Sounds is Special</h3>
+    <p>At <strong>Swiftie Sounds</strong>, every album tells a story. From the introspective nature of "Folklore" to the rebellious anthems of "1989," we believe that Taylor’s music isn't just an auditory experience — it's a journey through time, emotions, and musical evolution.</p>
+    <p>As a fan-made platform, we want to celebrate every moment of Taylor’s career. We’ll continue to update and expand the website as more albums are released, and we hope to include more interactive features for a deeper connection with the music. This project is for you, the fan, who keeps Taylor’s songs alive in your heart every day.</p>
+    <h3>Join the Swiftie Community</h3>
+    <p>The <strong>Swiftie Sounds</strong> website is more than just a shopping space – it’s a celebration of the vibrant community that Taylor has built over the years. From her early days performing in Nashville to her sold-out stadium tours, we’re all part of this wild, beautiful ride. Get ready for more updates and features, and don’t forget to join in on our social media communities where fans can share stories, favorite lyrics, and concert memories!</p>
+  </section>
+
+  <section class="comments-section">
+    <h2>Fan Discussion Area</h2>
+    <div class="comment-form">
+      <input type="text" id="comment-name" placeholder="Your Name or Fan Handle" required />
+      <textarea id="comment-text" placeholder="Share your favorite lyrical bridges or store experiences here..." required></textarea>
+      <button onclick="addComment()">Post Comment</button>
+    </div>
+    <div class="comment-list" id="comment-list">
+      <div class="comment-item">
+        <div class="comment-header">
+          <span>Marjorie_13</span>
+          <span class="comment-date">May 24, 2026</span>
+        </div>
+        <p>Folklore and Evermore are absolute poetic masterpieces! So happy to see the complete progression listed cleanly here. The landing look is amazing.</p>
+      </div>
+      <div class="comment-item">
+        <div class="comment-header">
+          <span>FearlessClyde</span>
+          <span class="comment-date">May 25, 2026</span>
+        </div>
+        <p>The interface updates are incredibly responsive. The dynamic receipt rendering matches real system documentation standards perfectly.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="details-modal">
+    <div class="modal-content">
+      <h3 id="details-title">Album Title</h3>
+      <div class="details-modal-body">
+        <div>
+          <span class="details-meta-pill" id="details-year">Year</span>
+          <span class="details-meta-pill" id="details-tracks-count" style="background:#f0e6ff; color:#673ab7;">Tracks</span>
+        </div>
+        <p class="details-story" id="details-story">Description narrative goes here.</p>
+        
+        <div class="details-tracks-heading">Key Highlight Tracks:</div>
+        <ol class="details-tracks-list" id="details-tracks-output"></ol>
+      </div>
+      <div class="modal-actions" style="margin-top: 25px;">
+        <button type="button" class="btn-secondary" onclick="closeDetailsModal()">Close Details</button>
+        <button type="button" class="btn-primary" id="details-add-to-cart-btn">Add To Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="payment-modal">
+    <div class="modal-content">
+      <h3>Secure Checkout Form</h3>
+      <div id="modal-summary" style="margin-bottom: 15px; font-size: 14px; background: #fff0f5; padding: 12px; border-radius: 6px; border-left: 3px solid #ff77aa;"></div>
+      <form id="checkout-form" onsubmit="processPayment(event)">
+        <div class="form-group">
+          <label for="client-name">Full Name</label>
+          <input type="text" id="client-name" required placeholder="Juan Dela Cruz">
+        </div>
+        <div class="form-group">
+          <label for="client-address">Delivery Address</label>
+          <input type="text" id="client-address" required placeholder="Pamantasan St, Valenzuela City">
+        </div>
+        <div class="form-group">
+          <label for="payment-method">Payment Option</label>
+          <select id="payment-method" required>
+            <option value="GCash">GCash</option>
+            <option value="Maya">Maya</option>
+            <option value="Credit/Debit Card">Credit / Debit Card</option>
+            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closePaymentModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Confirm Order & Pay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Swiftie Sounds. Built for educational portfolio integration. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Structured Discography Description Array for Context Injection
+    const albumMetadataCache = [
+      { title: "Taylor Swift (Debut)", price: 499, year: "Released: 2006", tracks: "15 Tracks", story: "The self-titled country debut album that started it all. Written primarily during her high school freshman year, it introduces her iconic narrative songwriting style, blending signature acoustics with heartfelt small-town perspectives.", highlights: ["Tim McGraw", "Teardrops on My Guitar", "Our Song", "Should've Said No"] },
+      { title: "Fearless (Original)", price: 499, year: "Released: 2008", tracks: "13 Tracks", story: "The definitive pop-country breakthrough record that won Album of the Year at the Grammys. It captures high school romance configurations, teenage magic, and early fairytale allegories that resonated worldwide.", highlights: ["Love Story", "You Belong With Me", "Fifteen", "White Horse"] },
+      { title: "Speak Now (Original)", price: 499, year: "Released: 2010", tracks: "14 Tracks", story: "A monumental conceptual triumph written entirely by Taylor Swift with zero co-writers. It represents an intentional, completely self-reliant transition from teenage fantasy into young adult introspection.", highlights: ["Mine", "Back to December", "Enchanted", "Dear John"] },
+      { title: "Red (Original)", price: 499, year: "Released: 2012", tracks: "16 Tracks", story: "An epic, eclectic mosaic mapping intense emotional heartbreak configurations. It stands as a brilliant sonic bridge between classical Nashville country setups and massive electronic mainstream pop production.", highlights: ["State of Grace", "All Too Well", "I Knew You Were Trouble", "Red"] },
+      { title: "1989 (Original)", price: 499, year: "Released: 2014", tracks: "13 Tracks", story: "The historic, Grammy-winning full pop reinvention masterpiece. Inspired by 1980s synth-pop, this record features highly polished production layers that permanently secured her position as a global pop superpower.", highlights: ["Blank Space", "Style", "Shake It Off", "Out of the Woods"] },
+      { title: "reputation", price: 599, year: "Released: 2017", tracks: "15 Tracks", story: "A masterclass in media subversion and industrial pop design. Hidden behind heavy, dark trap beats and fierce defensive imagery lies an exceptionally vulnerable, sweet story about finding real love amidst chaos.", highlights: ["...Ready for It?", "Delicate", "Don't Blame Me", "Getaway Car"] },
+      { title: "Lover", price: 599, year: "Released: 2019", tracks: "18 Tracks", story: "A bright, pastel-hued open celebration of love in all its messy, brilliant forms. It features dream-pop aesthetics, romantic soundscapes, and sharp introspective track placements that highlight her evolving maturity.", highlights: ["Cruel Summer", "Lover", "The Archer", "Cornelia Street"] },
+      { title: "folklore", price: 649, year: "Released: 2020", tracks: "16 Tracks", story: "A cinematic indie-folk masterpiece conceived entirely during pandemic isolation. It trades traditional pop structures for layered storytelling, intricate character arcs, and rich acoustic arrangements.", highlights: ["cardigan", "exile", "august", "the 1"] },
+      { title: "evermore", price: 649, year: "Released: 2020", tracks: "15 Tracks", story: "The companion escape piece to folklore. It explores deep, complex themes of grief, winter landscapes, and marital anthologies through rich cinematic, alternative experimental acoustic tracking.", highlights: ["willow", "champagne problems", "gold rush", "marjorie"] },
+      { title: "Midnights", price: 649, year: "Released: 2022", tracks: "13 Tracks", story: "A dynamic concept album chronicling 13 sleepless nights scattered throughout her life. It features moody synth production, self-reflective lyrics, and deep retro electronic arrangements.", highlights: ["Anti-Hero", "Lavender Haze", "Maroon", "You're on Your Own, Kid"] },
+      { title: "The Tortured Poets Department", price: 699, year: "Released: 2024", tracks: "16 Tracks", story: "A raw, highly literate, and intensely private album exploring emotional hyper-fixations, dark humor, and processing heartbreak through prose. It delivers dense synth structures and intricate lyricism.", highlights: ["Fortnight", "Down Bad", "Who's Afraid of Little Old Me?", "The Smallest Man Who Ever Lived"] },
+      { title: "The Life of a Showgirl", price: 549, year: "Released: 2025", tracks: "12 Tracks", story: "A spectacular custom collector theater pop album showcasing dramatic orchestral production configurations, retro lounge vocals, and highly cinematic storytelling frameworks.", highlights: ["The Fate of Ophelia", "Elizabeth Taylor", "Father Figure", "Ruin the Friendship"] },
+      { title: "Fearless (Taylor's Version)", price: 599, year: "Released: 2021", tracks: "26 Tracks", story: "The historic first step in her massive re-recording catalog initiative. This updated version delivers deeper, matured vocal configurations alongside unreleased tracks 'From the Vault'.", highlights: ["Mr. Perfectly Fine", "You All Over Me", "The Way I Loved You (TV)", "Forever & Always (TV)"] },
+      { title: "Speak Now (Taylor's Version)", price: 599, year: "Released: 2023", tracks: "22 Tracks", story: "Reclaiming her completely self-written legacy with immense vocal precision and updated rock-pop guitar tracking, topped with highly acclaimed collaborations directly from the vault.", highlights: ["I Can See You", "Mine (TV)", "Long Live (TV)", "Castles Crumbling"] },
+      { title: "1989 (Taylor's Version)", price: 599, year: "Released: 2023", tracks: "21 Tracks", story: "The ultimate reclamation of her pop crown. It delivers crystal-clear reproduction of her massive 2014 hits paired with highly acclaimed, atmospheric indie-pop vault tracks.", highlights: ["Is It Over Now?", "Now That We Don't Talk", "Say Don't Go", "Clean (TV)"] }
+    ];
+
+    let cart = [];
+
+    // Interactive Details Target Functions
+    function openDetailsModal(index) {
+      const album = albumMetadataCache[index];
+      
+      document.getElementById('details-title').innerText = album.title;
+      document.getElementById('details-year').innerText = album.year;
+      document.getElementById('details-tracks-count').innerText = album.tracks;
+      document.getElementById('details-story').innerText = album.story;
+      
+      const tracksOutput = document.getElementById('details-tracks-output');
+      tracksOutput.innerHTML = '';
+      album.highlights.forEach(track => {
+        const li = document.createElement('li');
+        li.innerText = track;
+        tracksOutput.appendChild(li);
+      });
+
+      // Map dynamic action execution parameter directly into button instance
+      const addToCartBtn = document.getElementById('details-add-to-cart-btn');
+      addToCartBtn.onclick = function() {
+        addToCart(album.title, album.price);
+        closeDetailsModal();
+      };
+
+      document.getElementById('details-modal').style.display = 'flex';
+    }
+
+    function closeDetailsModal() {
+      document.getElementById('details-modal').style.display = 'none';
+    }
+
+    function addToCart(title, price) {
+      const existingItem = cart.find(item => item.title === title);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ title, price, quantity: 1 });
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(title) {
+      cart = cart.filter(item => item.title !== title);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cartCountContainer = document.getElementById('cart-count');
+      const cartTotalPriceContainer = document.getElementById('cart-total-price');
+      
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p style="color: #888; text-align: center; padding-top: 20px;">Your cart is empty.</p>';
+        cartCountContainer.innerText = '0';
+        cartTotalPriceContainer.innerText = '₱0';
+        return;
+      }
+
+      let totalItems = 0;
+      let totalPrice = 0;
+      cartItemsContainer.innerHTML = '';
+
+      cart.forEach(item => {
+        totalItems += item.quantity;
+        totalPrice += (item.price * item.quantity);
+
+        const itemElement = document.createElement('div');
+        itemElement.classList.add('cart-item');
+        itemElement.innerHTML = `
+          <div class="cart-item-details">
+            <h4>${item.title}</h4>
+            <span>₱${item.price} x ${item.quantity}</span>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart('${item.title}')">×</button>
+        `;
+        cartItemsContainer.appendChild(itemElement);
+      });
+
+      cartCountContainer.innerText = totalItems;
+      cartTotalPriceContainer.innerText = '₱' + totalPrice;
+    }
+
+    function scrollToCart() {
+      document.getElementById('cart-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openPaymentModal() {
+      if (cart.length === 0) {
+        alert('Your shopping cart is currently empty! Pick an album era first.');
+        return;
+      }
+      
+      let totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      document.getElementById('modal-summary').innerText = `You are checking out ${cart.length} item line(s). Total Aggregate Amount: ₱${totalPrice}`;
+      document.getElementById('payment-modal').style.display = 'flex';
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').style.display = 'none';
+    }
+
+    function processPayment(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('client-name').value;
+      const address = document.getElementById('client-address').value;
+      const method = document.getElementById('payment-method').value;
+      
+      const randomTransactionId = '#SS-' + Math.floor(100000 + Math.random() * 900000);
+      
+      const today = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute:'2-digit' };
+      const formattedDate = today.toLocaleDateString('en-US', options);
+
+      document.getElementById('receipt-tx-id').innerText = randomTransactionId;
+      document.getElementById('receipt-date').innerText = formattedDate;
+      document.getElementById('receipt-client-name').innerText = name;
+      document.getElementById('receipt-address').innerText = address;
+      document.getElementById('receipt-pay-method').innerText = method;
+
+      const itemsListOutput = document.getElementById('receipt-items-output');
+      itemsListOutput.innerHTML = '';
+      
+      let finalTotal = 0;
+      cart.forEach(item => {
+        const itemCost = item.price * item.quantity;
+        finalTotal += itemCost;
+        
+        const row = document.createElement('div');
+        row.classList.add('receipt-row');
+        row.innerHTML = `
+          <span>${item.title} (x${item.quantity})</span>
+          <span>₱${itemCost}</span>
+        `;
+        itemsListOutput.appendChild(row);
+      });
+
+      document.getElementById('receipt-subtotal').innerText = '₱' + finalTotal;
+      document.getElementById('receipt-final-total').innerText = '₱' + finalTotal;
+
+      closePaymentModal();
+
+      const receiptSection = document.getElementById('receipt-section');
+      receiptSection.style.display = 'block';
+      receiptSection.scrollIntoView({ behavior: 'smooth' });
+
+      alert(`Payment Simulated Successfully! Your receipt has been printed right below the store table.`);
+
+      cart = [];
+      updateCartUI();
+      document.getElementById('checkout-form').reset();
+    }
+
+    function addComment() {
+      const nameInput = document.getElementById('comment-name');
+      const textInput = document.getElementById('comment-text');
+      const listContainer = document.getElementById('comment-list');
+
+      if (!nameInput.value.trim() || !textInput.value.trim()) {
+        alert('Please fill out all comment parameters before submission.');
+        return;
+      }
+
+      const today = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      const formattedDate = today.toLocaleDateString('en-US', options);
+
+      const commentItem = document.createElement('div');
+      commentItem.classList.add('comment-item');
+      commentItem.innerHTML = `
+        <div class="comment-header">
+          <span>${escapeHTML(nameInput.value)}</span>
+          <span class="comment-date">${formattedDate}</span>
+        </div>
+        <p>${escapeHTML(textInput.value)}</p>
+      `;
+
+      listContainer.insertBefore(commentItem, listContainer.firstChild);
+      nameInput.value = '';
+      textInput.value = '';
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+
+    // Modal background click overlay capture
+    window.onclick = function(event) {
+      const detailsModal = document.getElementById('details-modal');
+      const paymentModal = document.getElementById('payment-modal');
+      if (event.target === detailsModal) closeDetailsModal();
+      if (event.target === paymentModal) closePaymentModal();
+    }
+  </script>
+</body>
+</html>

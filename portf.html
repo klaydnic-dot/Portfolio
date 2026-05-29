@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jervin Clyde Nicodemus | Frontend Developer & Technical Writer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           CSS VARIABLES & RESET
+        ========================================== */
+        :root {
+            /* Mimicking the video's dark agency aesthetic */
+            --bg-dark: #070709;
+            --bg-surface: #121217;
+            --bg-surface-light: #1a1a24;
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            /* High-contrast neon accent (like the video's yellow/green) */
+            --accent: #d4ff00; 
+            --accent-glow: rgba(212, 255, 0, 0.15);
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Noise Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ==========================================
+           NAVIGATION
+        ========================================== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            background: rgba(7, 7, 9, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-dark) !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            font-weight: 700 !important;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(212, 255, 0, 0.4);
+        }
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 6rem;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 20%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            width: fit-content;
+        }
+
+        .dot {
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .outline-text {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--text-primary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* ==========================================
+           ABOUT SECTION (Like Video 00:10)
+        ========================================== */
+        .section-padding { padding: 8rem 0; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p strong { color: var(--text-primary); }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(20%) contrast(1.1);
+            transition: var(--transition);
+        }
+
+        .about-image-wrapper:hover img {
+            filter: grayscale(0%) contrast(1.1);
+            transform: scale(1.02);
+        }
+
+        /* ==========================================
+           MARQUEE (Tools & Skills)
+        ========================================== */
+        .marquee-wrapper {
+            background: var(--accent);
+            padding: 1.5rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            transform: rotate(-1deg);
+            margin: 4rem 0;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: scroll 20s linear infinite;
+        }
+
+        .marquee-content span {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--bg-dark);
+            text-transform: uppercase;
+            margin-right: 3rem;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ==========================================
+           PROJECTS SECTION
+        ========================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            background: var(--bg-surface-light);
+        }
+
+        .project-category {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .project-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-stack span {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================
+           REVEAL ANIMATIONS (Intersection Observer)
+        ========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Add hamburger menu logic for prod */
+            .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo">JC<span>N</span></div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact" class="btn-primary">Hire Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero-glow"></div>
+        <div class="reveal">
+            <div class="availability-badge">
+                <span class="dot"></span> Available for OJT / Internship
+            </div>
+            <h1 class="hero-title">Jervin Clyde<br><span class="outline-text">Nicodemus</span></h1>
+            <p class="hero-subtitle">
+                Aspiring Frontend Developer & Junior Technical Writer. I bridge the gap between elegant UI engineering and enterprise-grade system documentation.
+            </p>
+            <a href="#projects" class="btn-primary">View My Work ↗</a>
+        </div>
+    </section>
+
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span>HTML5 • CSS3 • JAVASCRIPT ES6+ • FIGMA • UI/UX • PROMPT ENGINEERING • TECHNICAL WRITING • </span>
+            <span>HTML5 • CSS3 • JAVASCRIPT ES6+ • FIGMA • UI/UX • PROMPT ENGINEERING • TECHNICAL WRITING • </span>
+        </div>
+    </div>
+
+    <section id="about" class="section-padding container">
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <h2 class="section-title">About Me</h2>
+                <p>I am a 3rd-year BS Information Technology student at the <strong>Pamantasan ng Lungsod ng Valenzuela</strong>. Most developers only focus on code, leaving a gap in understanding the business logic. <strong>I fix that.</strong></p>
+                <p>I specialize in <strong>responsive frontend engineering</strong> and <strong>enterprise technical documentation</strong>. Whether it's architecting a web app aligned with ISO usability frameworks or authoring comprehensive Game Design Documents (GDD), I build systems that are both user-centric and stakeholder-ready.</p>
+                <p>Backed by <strong>TESDA NC II</strong> (Computer Systems Servicing) and <strong>Cisco Digital Safety Certifications</strong>, I develop with speed, security, and scalability in mind.</p>
+            </div>
+            <div class="about-image-wrapper reveal" style="transition-delay: 0.2s;">
+                <img src="image_0236dc.png" alt="Jervin Clyde Nicodemus">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-padding container">
+        <h2 class="section-title reveal">Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card reveal">
+                <span class="project-category">App Development / Web</span>
+                <h3>Customer Feedback Management System</h3>
+                <p>Co-engineered a secure, cross-platform digital customer survey solution featuring unique QR code access points. Structured the responsive frontend layout and authored detailed RESTful API documentation.</p>
+                <div class="tech-stack">
+                    <span>HTML/CSS/JS</span>
+                    <span>RESTful API</span>
+                    <span>Relational Database</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal" style="transition-delay: 0.1s;">
+                <span class="project-category">Capstone / Game Dev</span>
+                <h3>Clash of Tribes</h3>
+                <p><strong>Winner: People's Choice Award (ITLYMPICS 2026).</strong> Formulated the end-to-end Game Design Document (GDD) and structural mechanics for a turn-based, multiplayer cultural strategy game incorporating Filipino heritage.</p>
+                <div class="tech-stack">
+                    <span>Game Design</span>
+                    <span>Documentation</span>
+                    <span>Balancing Metrics</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal" style="transition-delay: 0.2s;">
+                <span class="project-category">Quantitative IT Research</span>
+                <h3>Kape Korner System</h3>
+                <p>Lead Documenter & Co-Author. Applied TAM and ISO standards to evaluate café user engagement. Designed proportional statistical tables, bar charts, and layout flow configurations.</p>
+                <div class="tech-stack">
+                    <span>System Design</span>
+                    <span>TAM Framework</span>
+                    <span>Data Analytics</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal" style="transition-delay: 0.3s;">
+                <span class="project-category">Personal Project</span>
+                <h3>The Grand Virtual Gallery</h3>
+                <p>Engineered an interactive digital exhibition web application utilizing responsive single-column architectural grids and WCAG 2.1 keyboard navigation compliance.</p>
+                <div class="tech-stack">
+                    <span>Vanilla JS</span>
+                    <span>CSS Grid</span>
+                    <span>Prompt Engineering</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding container">
+        <div class="reveal" style="text-align: center; background: var(--bg-surface); padding: 5rem 2rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05);">
+            <h2 class="section-title" style="font-size: clamp(2.5rem, 5vw, 4rem);">Let's Build Together.</h2>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2.5rem; font-size: 1.1rem;">
+                Looking for an OJT intern who brings technical rigor, clean frontend code, and elite documentation skills to your engineering team? Let's talk.
+            </p>
+            <a href="mailto:klaydnic@gmail.com" class="btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem;">klaydnic@gmail.com</a>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for scroll animations (Slide up & fade in)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOptions = {
+            threshold: 0.15, // Triggers when 15% of the element is visible
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Stop observing once revealed
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // Navbar blur on scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(7, 7, 9, 0.95)';
+                nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                nav.style.background = 'rgba(7, 7, 9, 0.8)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jervin Clyde D. Nicodemus | Frontend & Tech Writer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            --bg-base: #050505;
+            --bg-card: rgba(20, 20, 20, 0.6);
+            --bg-nav: rgba(5, 5, 5, 0.8);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #38bdf8;
+            --secondary: #a855f7;
+            --pill-bg: rgba(255, 255, 255, 0.05);
+            --orb-1: rgba(56, 189, 248, 0.3);
+            --orb-2: rgba(168, 85, 247, 0.3);
+        }
+
+        body.light-mode {
+            --bg-base: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-nav: rgba(248, 250, 252, 0.8);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-glow: rgba(56, 189, 248, 0.2);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --primary: #0284c7;
+            --secondary: #7e22ce;
+            --pill-bg: rgba(0, 0, 0, 0.05);
+            --orb-1: rgba(56, 189, 248, 0.4);
+            --orb-2: rgba(168, 85, 247, 0.4);
+        }
+
+        /* --- BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main); line-height: 1.6; overflow-x: hidden; transition: background-color 0.5s ease, color 0.5s ease; }
+        h1, h2, h3, .logo { font-family: 'Space Grotesk', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- SCROLL REVEAL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* --- AMBIENT BACKGROUND ANIMATIONS --- */
+        .ambient-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; pointer-events: none; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(100px); animation: float 20s infinite ease-in-out alternate; }
+        .orb-1 { width: 50vw; height: 50vw; background: var(--orb-1); top: -10%; left: -10%; }
+        .orb-2 { width: 40vw; height: 40vw; background: var(--orb-2); bottom: -10%; right: -10%; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, 5%) scale(0.9); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav { position: fixed; top: 0; width: 100%; background: var(--bg-nav); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 1px solid var(--border-color); transition: all 0.3s ease; }
+        .nav-left { display: flex; align-items: center; gap: 40px; }
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--text-main); }
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .theme-toggle { background: var(--pill-bg); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .theme-toggle:hover { background: var(--border-color); }
+        .btn-resume { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 10px 24px; border-radius: 30px; font-weight: 600; font-size: 0.9rem; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .btn-resume:hover { transform: translateY(-2px); box-shadow: 0 10px 20px var(--accent-glow); }
+
+        /* --- HERO SECTION --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 5% 60px; max-width: 1300px; margin: 0 auto; gap: 60px; }
+        .hero-text { flex: 1.2; z-index: 2; }
+        .tech-badge { display: inline-block; padding: 8px 16px; background: var(--pill-bg); border: 1px solid var(--border-color); border-radius: 30px; font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 25px; color: var(--primary); }
+        .hero-text h1 { font-size: clamp(3.5rem, 5vw, 5.5rem); line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px; }
+        .hero-text p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 35px; max-width: 600px; }
+        
+        /* Profile Animation */
+        .hero-visual { flex: 0.8; display: flex; justify-content: center; align-items: center; position: relative; height: 500px; }
+        .profile-wrapper { position: relative; width: 320px; height: 320px; display: flex; align-items: center; justify-content: center; }
+        
+        .orbit-ring { position: absolute; border-radius: 50%; border: 1px dashed var(--border-color); opacity: 0.6; }
+        .orbit-1 { width: 420px; height: 420px; animation: spin-right 20s linear infinite; }
+        .orbit-1::after { content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary); }
+        
+        .orbit-2 { width: 520px; height: 520px; animation: spin-left 30s linear infinite; border: 1px solid rgba(56, 189, 248, 0.2); }
+        .orbit-2::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; background: var(--secondary); border-radius: 50%; box-shadow: 0 0 15px var(--secondary), 0 0 30px var(--secondary); }
+        
+        .profile-img-container { width: 300px; height: 300px; border-radius: 50%; overflow: hidden; z-index: 5; border: 4px solid var(--bg-card); box-shadow: 0 20px 50px rgba(0,0,0,0.3); background: var(--bg-card); }
+        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .floating-badge { position: absolute; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); border: 1px solid var(--border-color); color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; z-index: 10; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .badge-left { top: 70%; left: -20%; animation: hover-bob 4s ease-in-out infinite; color: var(--primary); }
+        .badge-right { top: 20%; right: -25%; animation: hover-bob 5s ease-in-out infinite reverse; color: var(--secondary); }
+
+        @keyframes spin-right { 100% { transform: rotate(360deg); } }
+        @keyframes spin-left { 100% { transform: rotate(-360deg); } }
+        @keyframes hover-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* --- STATS & SEMINARS SECTION --- */
+        .section-container { padding: 80px 5%; max-width: 1300px; margin: 0 auto; }
+        .about-extended-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .about-text { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; line-height: 1.8; }
+        .about-text strong { color: var(--text-main); font-weight: 600; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .stat-card { background: var(--bg-card); border: 1px solid var(--border-color); border-top: 3px solid var(--primary); border-radius: 16px; padding: 25px 20px; text-align: center; transition: transform 0.3s ease; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card h2 { font-size: 2.5rem; letter-spacing: -1px; margin-bottom: 5px; color: var(--text-main); }
+        .stat-card p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 600; }
+        .seminars-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; color: var(--secondary); font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .seminars-header::before { content: ''; width: 30px; height: 1px; background: var(--secondary); }
+        .seminars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .seminar-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 25px 20px; display: flex; flex-direction: column; justify-content: center; transition: transform 0.3s ease; }
+        .seminar-card:hover { transform: translateY(-5px); border-color: var(--secondary); box-shadow: 0 10px 20px rgba(168, 85, 247, 0.1); }
+        .seminar-title { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+        .seminar-title::before { content: '•'; color: var(--secondary); font-size: 1.5rem; line-height: 0.8; }
+        .seminar-meta { font-size: 0.8rem; color: var(--text-muted); margin-left: 20px; }
+
+        /* --- BENTO GRID SYSTEM --- */
+        .section-header { margin-bottom: 40px; }
+        .section-header h2 { font-size: 2.5rem; letter-spacing: -1px; }
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .bento-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 30px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(10px); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .bento-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, var(--accent-glow), transparent 60%); opacity: 0; transition: opacity 0.4s ease; z-index: 0; }
+        .bento-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 15px 30px var(--accent-glow); }
+        .bento-card:hover::before { opacity: 1; }
+        .bento-icon { font-size: 2rem; color: var(--primary); margin-bottom: 20px; position: relative; z-index: 1; }
+        .bento-card h3 { font-size: 1.4rem; margin-bottom: 10px; z-index: 1; position: relative; }
+        .bento-card p { color: var(--text-muted); font-size: 0.95rem; z-index: 1; position: relative; }
+
+        /* Projects Specific */
+        .project-card { grid-column: span 1; cursor: pointer; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+        .project-wide { grid-column: span 2; }
+        .project-img { width: 100%; height: 200px; background: #111; border-radius: 12px; margin-bottom: 20px; overflow: hidden; position: relative; z-index: 1; }
+        .project-img video, .project-img img { width: 100%; height: 100%; object-fit: cover; }
+        .image-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; width: 100%; height: 200px; margin-bottom: 20px; border-radius: 12px; z-index: 1; position: relative; scrollbar-width: none; }
+        .image-slider::-webkit-scrollbar { display: none; }
+        .image-slider img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; border-radius: 12px; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; z-index: 1; position: relative; }
+        .tag { background: var(--pill-bg); border: 1px solid var(--border-color); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Certifications */
+        .cert-card { display: flex; align-items: center; gap: 20px; }
+        .cert-img { width: 80px; height: 80px; object-fit: contain; border-radius: 12px; background: #fff; padding: 5px; z-index: 1; position: relative; }
+        .cert-info { z-index: 1; position: relative; }
+        .cert-info h3 { font-size: 1.1rem; margin-bottom: 5px;}
+        .cert-info a { color: var(--primary); font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+        .cert-info a:hover { text-decoration: underline; }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section { margin-top: 60px; border-top: 1px solid var(--border-color); padding-top: 80px; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .contact-left h2 { font-size: 3rem; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+        .contact-left h2 span { color: var(--primary); }
+        .contact-left p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px; max-width: 90%; }
+        .contact-details { margin-bottom: 40px; }
+        .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-size: 1.05rem; font-weight: 500; }
+        .contact-item i { color: var(--primary); font-size: 1.2rem; width: 24px; text-align: center; }
+        .btn-large { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 350px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 16px 24px; border-radius: 12px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 10px 25px var(--accent-glow); }
+        .btn-large:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(168, 85, 247, 0.4); }
+
+        .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .social-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 30px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; font-weight: 600; transition: all 0.3s ease; text-align: center; backdrop-filter: blur(10px); }
+        .social-link i { font-size: 2.5rem; color: var(--text-main); transition: color 0.3s ease; }
+        .social-link span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; margin-top: 5px; }
+        .social-link:hover { background: var(--pill-bg); border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 10px 30px var(--accent-glow); }
+        .social-link:hover i { color: var(--primary); }
+
+        /* Responsive Updates */
+        @media (max-width: 1024px) {
+            .bento-grid, .about-extended-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-extended-grid { grid-template-columns: 1fr; gap: 40px; }
+            .project-wide { grid-column: span 2; }
+            .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+            .hero-visual { height: auto; margin-top: 40px; }
+            .nav-links { display: none; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .contact-left p { margin: 0 auto 30px; }
+            .contact-item { justify-content: center; }
+            .btn-large { margin: 0 auto; }
+        }
+        @media (max-width: 768px) {
+            .bento-grid, .stats-grid, .seminars-grid { grid-template-columns: 1fr; }
+            .project-wide { grid-column: span 1; }
+            .social-grid { grid-template-columns: 1fr; }
+            .orbit-1, .orbit-2 { display: none; }
+            .badge-left, .badge-right { position: static; animation: none; margin: 10px auto; width: fit-content; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <nav>
+        <div class="nav-left">
+            <div class="logo">JCN</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#awards">Awards</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+            <a href="NICODEMUS_JERVIN_CLYDE_CV.pdf" download class="btn-resume">Resume</a>
+        </div>
+    </nav>
+
+    <header class="hero reveal" id="about">
+        <div class="hero-text">
+            <div class="tech-badge">Cisco Certified &middot; Prompt Engineer</div>
+            <h1>Jervin Clyde<br>Nicodemus</h1>
+            <p>Aspiring Frontend Developer | Junior Technical Writer | Leveraging Prompt Engineering | Digital Safety Advocate (Cisco Certified)</p>
+        </div>
+        <div class="hero-visual reveal delay-1">
+            <div class="profile-wrapper">
+                <div class="orbit-ring orbit-1"></div>
+                <div class="orbit-ring orbit-2"></div>
+                
+                <div class="floating-badge badge-left">
+                    <i class="fa-solid fa-laptop-code"></i> Front-End
+                </div>
+                <div class="floating-badge badge-right">
+                    <i class="fa-solid fa-file-signature"></i> Docs Lead
+                </div>
+                
+                <div class="profile-img-container">
+                    <img src="CLYDEPFP.png" alt="Jervin Clyde D. Nicodemus">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-container" id="experience">
+        <div class="about-extended-grid">
+            <div class="about-left reveal">
+                <p class="about-text">
+                    Beyond coding, I specialize in <strong>technical documentation</strong> — system architecture, functional requirements, use case analyses, and Agile sprint management. I'm an active member of the Valenzuela Information Technology Society (VITS).
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h2>4+</h2>
+                        <p>Projects Built</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>2027</h2>
+                        <p>Expected Grad</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>NC II</h2>
+                        <p>TESDA Certified</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>5+</h2>
+                        <p>Tech Seminars</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-right reveal delay-1">
+                <div class="seminars-header">Seminars</div>
+                <div class="seminars-grid">
+                    <div class="seminar-card">
+                        <div class="seminar-title">Behind the Clouds: Latest Trends in Cloud Computing</div>
+                        <div class="seminar-meta">PLV, April 2025</div>
+                    </div>
+                    <div class="seminar-card">
+                        <div class="seminar-title">Data Privacy Essentials: A User's Manual</div>
+                        <div class="seminar-meta">PLV, April 2024</div>
+                    </div>
+                    <div class="seminar-card">
+                        <div class="seminar-title">Strategic Project Management: Aligning Projects with Organizational Goals</div>
+                        <div class="seminar-meta">PLV, April 2024</div>
+                    </div>
+                    <div class="seminar-card">
+                        <div class="seminar-title">Press Start to Level Up: Best Practices in Game Testing</div>
+                        <div class="seminar-meta">PLV, April 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container" id="skills">
+        <div class="section-header reveal">
+            <h2>Technical Toolkit</h2>
+        </div>
+        <div class="bento-grid">
+            <div class="bento-card reveal">
+                <i class="fa-solid fa-code bento-icon"></i>
+                <h3>Frontend Engineering</h3>
+                <p>HTML5, CSS3, JavaScript ES6+, Responsive Design, Component Architecture, WCAG 2.1 Accessibility.</p>
+            </div>
+            <div class="bento-card reveal delay-1">
+                <i class="fa-solid fa-file-signature bento-icon"></i>
+                <h3>Technical Writing</h3>
+                <p>System Architecture mapping, Game Design Documents (GDD), User Flow Matrices, and Use Case Analysis.</p>
+            </div>
+            <div class="bento-card reveal delay-2">
+                <i class="fa-solid fa-shield-halved bento-icon"></i>
+                <h3>Security & Systems</h3>
+                <p>Digital Risk Mitigation, Hardware Diagnostics, Basic Networking, and Endpoint Security.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container" id="projects">
+        <div class="section-header reveal">
+            <h2>Featured Projects</h2>
+        </div>
+        <div class="bento-grid">
+            
+            <a href="BARYOTEASER.mp4" target="_blank" class="bento-card project-card project-wide reveal">
+                <div class="project-img">
+                    <video src="BARYOTEASER.mp4" autoplay loop muted playsinline></video>
+                </div>
+                <h3>BARYO Mobile Game</h3>
+                <p>Directed full software documentation lifecycle: System Architecture, User Flow matrices, and deployment manuals for a Unity Android game.</p>
+                <div class="project-tags">
+                    <span class="tag">Capstone Project</span>
+                    <span class="tag">Technical Documentation</span>
+                    <span class="tag">Unity</span>
+                </div>
+            </a>
+
+            <div class="bento-card project-card project-wide reveal delay-1">
+                <div class="image-slider" title="Scroll horizontally to view more screenshots">
+                    <img src="feedback1.jpg" alt="CFMS Preview 1" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMzMzMiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iI2ZmZiIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNjcmVlbnNob3QgMTwvdGV4dD48L3N2Zz4='">
+                    <img src="feedback2.jpg" alt="CFMS Preview 2" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMzMzMiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iI2ZmZiIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNjcmVlbnNob3QgMjwvdGV4dD48L3N2Zz4='">
+                    <img src="feedback3.jpg" alt="CFMS Preview 3" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMzMzMiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iI2ZmZiIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNjcmVlbnNob3QgMzwvdGV4dD48L3N2Zz4='">
+                    <img src="feedback4.jpg" alt="CFMS Preview 4" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMzMzMiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iI2ZmZiIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNjcmVlbnNob3QgNDwvdGV4dD48L3N2Zz4='">
+                    <img src="feedback5.jpg" alt="CFMS Preview 5" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMzMzMiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZmlsbD0iI2ZmZiIgZHk9Ii4zZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNjcmVlbnNob3QgNTwvdGV4dD48L3N2Zz4='">
+                </div>
+                <h3>Customer Feedback Management System</h3>
+                <p>Co-engineered a secure, cross-platform digital survey solution with unique QR code access points. Authored absolute system layout documentation, delineating RESTful API pipelines and database architecture.</p>
+                <div class="project-tags">
+                    <span class="tag">Cross-Platform UI</span>
+                    <span class="tag">RESTful APIs</span>
+                    <span class="tag">Relational Database</span>
+                </div>
+            </div>
+
+            <a href="NICODEMUS_Swiftie Sounds.html" target="_blank" class="bento-card project-card reveal">
+                <div class="project-img" style="background: linear-gradient(45deg, #ff77aa, #c974b4); display:flex; align-items:center; justify-content:center; color:white; font-family:'Space Grotesk'; font-size:1.5rem; font-weight:700;">
+                    Swiftie Sounds
+                </div>
+                <h3>E-Commerce Platform</h3>
+                <p>Dynamic retail storefront with cart state management and automated checkout workflows.</p>
+                <div class="project-tags">
+                    <span class="tag">Vanilla JS</span>
+                    <span class="tag">CSS3</span>
+                </div>
+            </a>
+
+            <a href="NICODEMUS_MUSEUM.html" target="_blank" class="bento-card project-card reveal delay-1">
+                <div class="project-img" style="background: linear-gradient(45deg, #0f172a, #334155); display:flex; align-items:center; justify-content:center; color:#dfb73c; font-family:'Georgia'; font-size:1.5rem; font-style:italic;">
+                    Virtual Gallery
+                </div>
+                <h3>Interactive Exhibition</h3>
+                <p>Responsive interactive gallery with keyboard navigation compliance and single-column grid architecture.</p>
+                <div class="project-tags">
+                    <span class="tag">UI/UX</span>
+                    <span class="tag">Prompt Engineering</span>
+                </div>
+            </a>
+
+            <a href="NICODEMUS_DIV.html" target="_blank" class="bento-card project-card reveal delay-2">
+                <div class="project-img" style="background: linear-gradient(45deg, #f0fdf4, #bbf7d0); display:flex; align-items:center; justify-content:center; color:#166534; font-family:'Space Grotesk'; font-size:1.5rem; font-weight:700;">
+                    CSS Grid Modules
+                </div>
+                <h3>Album Display Grid</h3>
+                <p>Demonstration of CSS Grid architecture and pure CSS-driven modal overlays.</p>
+                <div class="project-tags">
+                    <span class="tag">CSS Grid</span>
+                    <span class="tag">Responsive</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="section-container" id="awards">
+        <div class="section-header reveal">
+            <h2>Awards & Recognitions</h2>
+        </div>
+        <div class="bento-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+            
+            <div class="bento-card reveal">
+                <i class="fa-solid fa-trophy bento-icon" style="color: #fbbf24; text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);"></i>
+                <h3>People's Choice Award &middot; Hybrid Game</h3>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 15px; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;">
+                    ITLYMPICS 2026 | PLV
+                </p>
+                <p>Awarded for <strong>"Clash of Tribes"</strong> during the PLAYVERSE IT GAME CON. Formulated the end-to-end Game Design Document (GDD) and structural mechanics for a turn-based cultural strategy game incorporating regional Filipino tribal heritage.</p>
+            </div>
+
+            <div class="bento-card reveal delay-1">
+                <i class="fa-solid fa-medal bento-icon" style="color: #fbbf24; text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);"></i>
+                <h3>Competition Placer &middot; IT Quiz Bee</h3>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 15px; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;">
+                    ITLYMPICS 2025 | PLV
+                </p>
+                <p>Recognized as an academic placer in an intensive, multi-stage technical examination covering advanced information technology systems logic, algorithms, and web systems infrastructure.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-container" id="certifications">
+        <div class="section-header reveal">
+            <h2>Credentials</h2>
+        </div>
+        <div class="bento-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+            
+            <div class="bento-card cert-card reveal">
+                <img src="CISCO_EMBLEM.png" alt="Cisco" class="cert-img">
+                <div class="cert-info">
+                    <h3>Digital Safety and Security</h3>
+                    <p style="margin-bottom: 10px;">Cisco Networking Academy</p>
+                    <a href="CISCO CERT.pdf" target="_blank">View Certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <div class="bento-card cert-card reveal delay-1">
+                <img src="TESDA.png" alt="TESDA" class="cert-img" style="padding: 10px;">
+                <div class="cert-info">
+                    <h3>Computer Systems Servicing</h3>
+                    <p style="margin-bottom: 10px;">TESDA National Certificate II</p>
+                    <a href="NCII.pdf" target="_blank">View Certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-container contact-section reveal" id="contact">
+        <div class="contact-grid">
+            <div class="contact-left">
+                <h2>Let's build <span>something</span> together.</h2>
+                <p>I'm actively seeking OJT / internship opportunities at leading IT companies. Let's talk about how I can contribute to your team and grow as a developer.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>klaydnic@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>0963 998 8214</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Valenzuela City, Metro Manila, PH</span>
+                    </div>
+                </div>
+
+                <a href="NICODEMUS_JERVIN_CLYDE_CV.pdf" download class="btn-large">
+                    <i class="fa-solid fa-download"></i> Download Full CV
+                </a>
+            </div>
+
+            <div class="social-grid">
+                <a href="https://www.linkedin.com/in/jervinclydenicodemus" target="_blank" class="social-link">
+                    <i class="fa-brands fa-linkedin"></i>
+                    LinkedIn
+                    <span>@jervinclydenicodemus</span>
+                </a>
+                <a href="https://github.com/klaydnic-dot" target="_blank" class="social-link">
+                    <i class="fa-brands fa-github"></i>
+                    GitHub
+                    <span>@klaydnic-dot</span>
+                </a>
+                <a href="https://www.facebook.com/kleid.avery" target="_blank" class="social-link">
+                    <i class="fa-brands fa-facebook"></i>
+                    Facebook
+                    <span>@kleid.avery</span>
+                </a>
+                <a href="https://www.instagram.com/kleid_avery" target="_blank" class="social-link">
+                    <i class="fa-brands fa-instagram"></i>
+                    Instagram
+                    <span>@kleid_avery</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.9rem; margin-top: 20px;">
+        <p>&copy; 2026 Jervin Clyde Nicodemus. Crafted with precision.</p>
+    </footer>
+
+    <script>
+        // --- Theme Toggle Logic ---
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('portfolio-theme', 'light');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('portfolio-theme', 'dark');
+            }
+        });
+
+        // --- Scroll Reveal Animations ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>

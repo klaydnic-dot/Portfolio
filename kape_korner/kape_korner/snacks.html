@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kape Korner - Snacks</title>
+  <link rel="stylesheet" href="categories.css">
+  <link rel="stylesheet" href="snacks.css">
+  <script src="jquery.js"></script>
+  
+</head>
+<body>
+
+  <h1>Kape Korner - Snacks</h1>
+
+  <div class="container">
+    <div class="menu-column">
+      <div class="menu-title">Snacks</div>
+      <div class="menu-grid" id="snacks"></div>
+
+      <div class="menu-title">Add-ons</div>
+      <div class="menu-grid" id="addons"></div>
+
+      <div class="menu-title">Fries</div>
+      <div class="menu-grid" id="fries"></div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <h2>Select a Snack</h2>
+      <p class="price">Prices will show here</p>
+      <div class="size-selector" id="sizeSelector" style="display: none;"></div>
+      <p class="description">Click an item on the left to see details.</p>
+      <ul class="ingredients" style="display: none;"></ul>
+      <ul class="allergens" style="display: none;"></ul>
+      <button class="add-to-cart" id="addToCart" style="display: none;">Add to Cart</button>
+    </div>
+  </div>
+
+  <a href="index.html#menu" class="back-btn">← Back to Categories</a>
+  
+  <script>
+    // Product data
+    const snacksData = [
+      {
+        id: 'sn1',
+        name: 'Hotdog Overload',
+        prices: {
+          'regular': 50
+        },
+        description: 'A hearty, meaty treat piled high with deliciousness.',
+        ingredients: [
+          "Hotdog sausage",
+          "Bun",
+          "Cheese sauce",
+          "Onions",
+          "Special sauce"
+        ],
+        allergens: [
+          "Gluten (bun)",
+          "Dairy (cheese)",
+          "Soy",
+          "Mustard"
+        ],
+        image: 'images/hotdogOver.svg'
+      },
+      {
+        id: 'sn2',
+        name: 'Hungarian Overload',
+        prices: {
+          'regular': 70
+        },
+        description: 'Spicy, smoky Hungarian sausage for a flavor-packed experience.',
+        ingredients: [
+          "Hungarian sausage",
+          "Bun",
+          "Spicy sauce",
+          "Grilled onions",
+          "Peppers"
+        ],
+        allergens: [
+          "Gluten (bun)",
+          "Spices",
+          "Soy"
+        ],
+        image: 'images/hungarOver.svg'
+      },
+      {
+        id: 'sn3',
+        name: 'Burger (BUY 1 TAKE 1)',
+        prices: {
+          'set': 55
+        },
+        description: 'Double the joy with two juicy patties and fresh toppings.',
+        ingredients: [
+          "Beef patties",
+          "Burger buns",
+          "Lettuce",
+          "Tomato",
+          "Special sauce"
+        ],
+        allergens: [
+          "Gluten (bun)",
+          "Dairy (may contain cheese)",
+          "Egg (in sauce)"
+        ],
+        image: 'images/B1T1.svg'
+      },
+      {
+        id: 'sn4',
+        name: 'Aloha Burger',
+        prices: {
+          'regular': 75
+        },
+        description: 'A tropical twist featuring sweet pineapple.',
+        ingredients: [
+          "Beef patty",
+          "Pineapple slice",
+          "Burger bun",
+          "Lettuce",
+          "Teriyaki sauce"
+        ],
+        allergens: [
+          "Gluten (bun)",
+          "Soy (teriyaki)"
+        ],
+        image: 'images/Aburger.svg'
+      },
+      {
+        id: 'sn5',
+        name: 'Aloha Premium',
+        prices: {
+          'regular': 110
+        },
+        description: 'A premium upgrade with special toppings for an extra-indulgent treat.',
+        ingredients: [
+          "Angus beef patty",
+          "Pineapple",
+          "Bacon",
+          "Premium bun",
+          "Special sauce"
+        ],
+        allergens: [
+          "Gluten (bun)",
+          "Dairy",
+          "Soy"
+        ],
+        image: 'images/Aaburger.svg'
+      }
+    ];
+
+    const addonsData = [
+      {
+        id: 'ao1',
+        name: 'Egg',
+        prices: {
+          'single': 15
+        },
+        description: 'Perfectly cooked egg add-on.',
+        ingredients: [
+          "Egg",
+          "Salt",
+          "Pepper"
+        ],
+        allergens: [
+          "Egg"
+        ],
+        image: 'images/egg.svg'
+      },
+      {
+        id: 'ao2',
+        name: 'Cheese',
+        prices: {
+          'single': 10
+        },
+        description: 'Melted cheese add-on.',
+        ingredients: [
+          "Cheddar cheese"
+        ],
+        allergens: [
+          "Dairy"
+        ],
+        image: 'images/cheese.svg'
+      }
+    ];
+
+    const friesData = [
+      {
+        id: 'fr1',
+        name: 'Cheese Fries',
+        prices: {
+          'small': 20,
+          'large': 35
+        },
+        description: 'Golden, crispy fries smothered in rich, melted cheese.',
+        ingredients: [
+          "Potatoes",
+          "Cheese sauce",
+          "Salt",
+          "Oil for frying"
+        ],
+        allergens: [
+          "Dairy"
+        ],
+        image: 'images/fcheese.svg'
+      },
+      {
+        id: 'fr2',
+        name: 'Barbeque Fries',
+        prices: {
+          'small': 20,
+          'large': 35
+        },
+        description: 'Crispy fries tossed in bold BBQ seasoning.',
+        ingredients: [
+          "Potatoes",
+          "BBQ seasoning",
+          "Salt",
+          "Oil for frying"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/fbar.svg'
+      },
+      {
+        id: 'fr3',
+        name: 'Sour Cream Fries',
+        prices: {
+          'small': 20,
+          'large': 35
+        },
+        description: 'Crisp fries coated in zesty sour cream and onion.',
+        ingredients: [
+          "Potatoes",
+          "Sour cream powder",
+          "Onion powder",
+          "Salt",
+          "Oil for frying"
+        ],
+        allergens: [
+          "Dairy"
+        ],
+        image: 'images/fsour.svg'
+      }
+    ];
+
+    // DOM elements
+    const snacksGrid = document.getElementById('snacks');
+    const addonsGrid = document.getElementById('addons');
+    const friesGrid = document.getElementById('fries');
+    const detailPanel = document.getElementById('detailPanel');
+    const sizeSelector = document.getElementById('sizeSelector');
+    const addToCartBtn = document.getElementById('addToCart');
+    
+    // Current selected item
+    let selectedItem = null;
+    let selectedSize = null;
+
+    // Populate menu grids
+    snacksData.forEach(item => createCard(item, snacksGrid));
+    addonsData.forEach(item => createCard(item, addonsGrid));
+    friesData.forEach(item => createCard(item, friesGrid));
+
+    // Create card function
+    function createCard(item, grid) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      
+      // Determine price range text
+      let priceText;
+      if (item.prices.small) {
+        priceText = `₱${item.prices.small} - ₱${item.prices.large}`;
+      } else if (item.prices.set) {
+        priceText = `₱${item.prices.set} (B1T1)`;
+      } else {
+        priceText = `₱${item.prices.regular || item.prices.single}`;
+      }
+      
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p class="price">${priceText}</p>
+      `;
+      card.addEventListener('click', () => showItemDetails(item));
+      grid.appendChild(card);
+    }
+
+    // Show item details
+    function showItemDetails(item) {
+      selectedItem = item;
+      selectedSize = null;
+      
+      let sizeSelectorHTML = '';
+      let isAddon = item.id.startsWith('ao');
+      let isFries = item.id.startsWith('fr');
+      
+      if (isFries) {
+        sizeSelectorHTML = `
+          <div class="size-selector" id="sizeSelector">
+            <button data-size="small">Small - ₱${item.prices.small}</button>
+            <button data-size="large">Large - ₱${item.prices.large}</button>
+          </div>
+        `;
+      } else if (item.prices.set) {
+        sizeSelectorHTML = `
+          <div class="size-selector" id="sizeSelector">
+            <button data-size="set" class="active">Set - ₱${item.prices.set}</button>
+          </div>
+        `;
+        selectedSize = 'set';
+      } else if (!isAddon) {
+        sizeSelectorHTML = `
+          <div class="size-selector" id="sizeSelector">
+            <button data-size="regular" class="active">Regular - ₱${item.prices.regular}</button>
+          </div>
+        `;
+        selectedSize = 'regular';
+      }
+      
+      detailPanel.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h2>${item.name}</h2>
+        ${sizeSelectorHTML}
+        <p class="description">${item.description}</p>
+        <ul class="ingredients"><strong>Ingredients:</strong> ${
+          item.ingredients.map(ing => `<li>${ing}</li>`).join('')
+        }</ul>
+        <ul class="allergens"><strong>Allergens:</strong> ${
+          item.allergens.map(al => `<li>${al}</li>`).join('')
+        }</ul>
+        <button class="add-to-cart" id="addToCart">Add to Cart - ₱${
+          isAddon ? item.prices.single : 
+          isFries ? '' : 
+          item.prices.set ? item.prices.set : item.prices.regular
+        }</button>
+      `;
+      
+      if (isFries) {
+        // Add event listeners to size buttons
+        document.querySelectorAll('#sizeSelector button').forEach(button => {
+          button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            document.querySelectorAll('#sizeSelector button').forEach(btn => {
+              btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Update selected size
+            selectedSize = this.dataset.size;
+            
+            // Update add to cart button price
+            document.getElementById('addToCart').textContent = 
+              `Add to Cart - ₱${item.prices[selectedSize]}`;
+          });
+        });
+      }
+      
+      // Add to cart button
+      document.getElementById('addToCart').addEventListener('click', addToCart);
+    }
+
+    // Add to cart function
+    function addToCart() {
+      if (!selectedItem) return;
+      
+      // Handle addons (no size selection)
+      const isAddon = selectedItem.id.startsWith('ao');
+      const isFries = selectedItem.id.startsWith('fr');
+      
+      const cartItem = {
+        id: isAddon ? selectedItem.id : `${selectedItem.id}-${selectedSize}`,
+        name: selectedItem.name,
+        size: isAddon ? 'single' : selectedSize,
+        price: isAddon ? `₱${selectedItem.prices.single}` : 
+               isFries ? `₱${selectedItem.prices[selectedSize]}` :
+               selectedItem.prices.set ? `₱${selectedItem.prices.set}` : `₱${selectedItem.prices.regular}`,
+        image: selectedItem.image
+      };
+      
+      // Get existing cart from localStorage or create new one
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      // Check if item already exists in cart
+      const existingItemIndex = cart.findIndex(item => item.id === cartItem.id);
+      
+      if (existingItemIndex >= 0) {
+        // Item exists, you could update quantity here if needed
+        alert('This item is already in your cart!');
+      } else {
+        // Add new item to cart
+        cart.push(cartItem);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`${selectedItem.name} ${isAddon ? '' : `(${selectedSize})`} added to cart!`);
+        
+        // Update cart count in parent window
+        if (window.opener) {
+          window.opener.postMessage({type: 'cartUpdate', count: cart.length}, '*');
+        }
+      }
+    }
+
+    // jQuery for animations
+    $(document).ready(function() {
+      $('.item-card').hover(
+        function() {
+          $(this).css('transform', 'scale(1.02)');
+        },
+        function() {
+          $(this).css('transform', 'scale(1)');
+        }
+      );
+    });
+
+    // Listen for messages from parent window (for cart updates)
+    window.addEventListener('message', function(event) {
+      if (event.data.type === 'cartUpdate') {
+        // You could update something here if needed
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kape Korner - Frappe</title>
+  <link rel="stylesheet" href="categories.css">
+  <script src="jquery.js"></script>
+
+</head>
+<body>
+
+  <h1>Kape Korner - Frappe</h1>
+
+  <div class="container">
+    <div class="menu-column">
+      <div class="menu-title">Coffee-based</div>
+      <div class="menu-grid" id="coffeeGrid"></div>
+
+      <div class="menu-title">Cream-based</div>
+      <div class="menu-grid" id="creamGrid"></div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <h2>Select a Frappe</h2>
+      <p class="price">Prices will show here</p>
+      <div class="size-selector" id="sizeSelector" style="display: none;">
+        <button data-size="16oz">16oz</button>
+        <button data-size="22oz">22oz</button>
+      </div>
+      <p class="description">Click an item on the left to see details.</p>
+      <p class="ingredients">Click to see the ingredients.</p>
+            <button class="add-to-cart" id="addToCart" style="display: none;">Add to Cart</button>
+    </div>
+  </div>
+
+  <a href="index.html#menu" class="back-btn">← Back to Categories</a>
+
+  <script>
+    const coffeeFlavors = [
+      { 
+        id: 'f1',
+        name: 'Coffee Jelly', 
+        prices: {
+          '16oz':59,
+          '22oz':69
+      }, 
+      description: 'Classic coffee flavor with chewy coffee jelly.',
+      ingredients: [
+        "Coffee base",
+        "Milk",
+        "Coffee jelly",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, whipped cream)",
+        "Soy (if soy-based creamer)",
+        "Gelatin (from jelly, may not be vegetarian)"
+      ],
+       image: 'images/CoffeeJ.svg', 
+     },
+      { 
+        id: 'f2',
+        name: 'Moca', 
+      image: 'images/moca.svg', 
+      prices: {
+          '16oz':59,
+          '22oz':69
+      }, 
+      description: 'Bold mocha frappe for chocolate and coffee lovers.', 
+      ingredients: [
+      "Coffee base",
+      "Milk",
+      "Chocolate syrup or cocoa powder",
+      "Sugar",
+      "Ice",
+      "Whipped cream (optional)"
+    ],
+    allergens: [
+      "Dairy (milk, whipped cream)",
+      "Soy (if soy-based creamer)",
+      "Gluten (in some chocolate syrups)"
+    ],
+
+    },
+
+      { 
+        id: 'f3',
+        name: 'Vanilla Coffee', 
+      image: 'images/vanillacoffee.svg', 
+      prices: {
+          '16oz':59,
+          '22oz':69
+      }, 
+      description: 
+      'Smooth coffee frappe with sweet vanilla.', 
+      ingredients: [
+        "Coffee base",
+        "Milk",
+        "Vanilla syrup",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, whipped cream)",
+        "Soy (if soy-based creamer)"
+      ],
+
+    },
+
+
+      { 
+        id: 'f4',
+        name: 'Caramel Macchiato', 
+      image: 'images/CaramelMac.svg', 
+     prices: {
+          '16oz':59,
+          '22oz':69
+      }, 
+      description: 'Sweet caramel blended into coffee goodness.',
+      ingredients: [
+      "Coffee base",
+      "Milk",
+      "Caramel syrup",
+      "Sugar",
+      "Ice",
+      "Whipped cream (optional)"
+    ],
+    allergens: [
+      "Dairy (milk, whipped cream)",
+      "Soy (if soy-based creamer)"
+    ],
+
+    
+    },
+      
+      { 
+        id: 'f5',
+        name: 'Cappuccino', 
+      image: 'images/frappeCapu.svg', 
+      prices: {
+          '16oz':59,
+          '22oz':69
+      },  
+      description: 'A frappe version of the classic Italian coffee.',
+      ingredients: [
+        "Coffee base",
+        "Milk",
+        "Sugar",
+        "Ice",
+        "Cinnamon or cocoa powder (optional)",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, whipped cream)",
+        "Soy (if soy-based creamer)"
+      ],
+
+    },
+    ];
+
+    const creamFlavors = [
+      { 
+         id: 'f6',
+        name: 'Avocado Cream', 
+      image: 'images/Avocado.svg', 
+       prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Creamy avocado blend, refreshing and healthy.',
+      ingredients: [
+      "Milk",
+      "Avocado puree or syrup",
+      "Cream base",
+      "Sugar",
+      "Ice",
+      "Whipped cream (optional)"
+    ],
+    allergens: [
+      "Dairy (milk, cream)",
+      "Soy (if soy-based creamer)"
+    ],
+
+     },
+      
+      
+      { 
+         id: 'f6',
+        name: 'Chocolate Cream', 
+      image: 'images/chocolatecream.svg', 
+       prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Smooth chocolate blended with cream.',
+    ingredients: [
+        "Milk",
+        "Chocolate syrup or powder",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream)",
+        "Soy (if soy-based creamer)",
+        "Gluten (in some chocolate syrups)"
+      ],
+      },
+
+
+      { 
+         id: 'f7',
+        name: 'Cheesecake Cream', 
+      image: 'images/cheesecake.svg', 
+       prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Rich cheesecake flavor for dessert lovers.',
+       ingredients: [
+        "Milk",
+        "Cheesecake powder or cream cheese flavor",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream cheese)",
+        "Soy (if soy-based creamer)",
+        "Egg (in cheesecake flavoring)"
+      ],
+
+    },
+      
+      { 
+         id: 'f8',
+        name: 'Cookies and Cream', 
+      image: 'images/cc.svg', 
+       prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Crunchy cookies crushed into creamy delight.',
+       ingredients: [
+        "Milk",
+        "Crushed chocolate cookies (like Oreos)",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream, whipped cream)",
+        "Gluten (from cookies)",
+        "Soy (in cookies or creamer)",
+        "Egg (possible in cookies)"
+      ],
+
+    },
+      
+      { 
+         id: 'f9',
+        name: 'Strawberry Cream', 
+      image: 'images/Strawcream.svg',
+        prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+        description: 'Fruity and creamy strawberry frappe.',
+      ingredients: [
+        "Milk",
+        "Strawberry syrup or puree",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream)",
+        "Soy (if soy-based creamer)"
+      ],
+
+      
+      },
+      
+      { 
+         id: 'f10',
+        name: 'Taro Cream', 
+      image: 'images/tarocream.svg', 
+       prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Earthy taro with a creamy twist.',
+       ingredients: [
+        "Milk",
+        "Taro powder",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream)",
+        "Soy (if soy-based creamer)"
+      ],
+
+    },
+      
+      { 
+         id: 'f11',
+        name: 'Matcha Cream', 
+      image: 'images/mactchafrappe.svg', 
+       prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Aromatic matcha green tea frappe.',
+       ingredients: [
+        "Milk",
+        "Matcha (green tea) powder",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream)",
+        "Soy (if soy-based creamer)"
+      ],
+
+     },
+      
+      { 
+         id: 'f12',
+        name: 'Java Chips', 
+      image: 'images/javaC.svg', 
+      prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Coffee blend with crunchy chocolate chips.',
+       ingredients: [
+        "Coffee base or milk",
+        "Chocolate chips or crushed cookies",
+        "Milk",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream, chocolate chips)",
+        "Soy (in chocolate or creamer)",
+        "Gluten (from cookies or chips)"
+      ],
+
+    },
+      
+      { 
+         id: 'f14',
+        name: 'Mango', 
+      image: 'images/mangoFrappe.svg', 
+      prices: {
+          '16oz':59,
+          '22oz':69
+       }, 
+      description: 'Sweet and tropical mango flavor.',
+       ingredients: [
+        "Milk",
+        "Mango puree or syrup",
+        "Cream base",
+        "Sugar",
+        "Ice",
+        "Whipped cream (optional)"
+      ],
+      allergens: [
+        "Dairy (milk, cream)",
+        "Soy (if soy-based creamer)"
+      ],
+
+    }
+    ];
+
+    const detailPanel = document.getElementById('detailPanel');
+    const coffeeGrid = document.getElementById('coffeeGrid');
+    const creamGrid = document.getElementById('creamGrid');
+    const sizeSelector = document.getElementById('sizeSelector');
+    const addToCartBtn = document.getElementById('addToCart');
+
+    let selectedItem = null;
+    let selectedSize = null;
+
+
+    // Show item details
+    function showItemDetails(item) {
+      selectedItem = item;
+      selectedSize = null;
+      
+      detailPanel.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h2>${item.name}</h2>
+        <div class="size-selector" id="sizeSelector">
+          <button data-size="16oz">16oz - ₱${item.prices['16oz']}</button>
+          <button data-size="22oz">22oz - ₱${item.prices['22oz']}</button>
+        </div>
+        <p class="description">${item.description}</p>
+        <ul class="ingredients"><strong>Ingredients:</strong> ${
+          item.ingredients.map(ing => `<li>${ing}</li>`).join('')
+        }</ul>
+        <ul class="allergens"><strong>Allergens:</strong> ${
+          item.allergens.map(al => `<li>${al}</li>`).join('')
+        }</ul>
+        <button class="add-to-cart" id="addToCart" disabled>Select size first</button>
+      `;
+      
+     document.querySelectorAll('#sizeSelector button').forEach(button => {
+        button.addEventListener('click', function() {
+          document.querySelectorAll('#sizeSelector button').forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          document.getElementById('addToCart').disabled = false;
+          document.getElementById('addToCart').textContent = `Add to Cart - ₱${item.prices[this.dataset.size]}`;
+          selectedSize = this.dataset.size;
+        });
+      });
+
+      document.getElementById('addToCart').addEventListener('click', addToCart);
+    }
+
+    // Add to cart function
+    function addToCart() {
+      if (!selectedItem || !selectedSize) return;
+      
+      const cartItem = {
+        id: `${selectedItem.id}-${selectedSize}`,
+        name: selectedItem.name,
+        size: selectedSize,
+        price: `₱${selectedItem.prices[selectedSize]}`,
+        image: selectedItem.image
+      };
+      
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingItemIndex = cart.findIndex(item => item.id === cartItem.id);
+
+      if (existingItemIndex >= 0) {
+        alert('This item is already in your cart!');
+      } else {
+        cart.push(cartItem);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`${selectedItem.name} (${selectedSize}) added to cart!`);
+      }
+    }
+
+    // Loop through flavors and display them
+    [...coffeeFlavors, ...creamFlavors].forEach(flavor => {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `
+        <img src="${flavor.image}" alt="${flavor.name}">
+        <h3>${flavor.name}</h3>
+        <p class="price">₱${flavor.prices['16oz']} - ₱${flavor.prices['22oz']}</p>
+      `;
+      card.addEventListener('click', () => showItemDetails(flavor));
+      if (coffeeFlavors.includes(flavor)) {
+        coffeeGrid.appendChild(card);
+      } else {
+        creamGrid.appendChild(card);
+      }
+    });
+
+    // jQuery hover animation
+    $(document).ready(function() {
+      $('.item-card').hover(
+        function() { $(this).css('transform', 'scale(1.02)'); },
+        function() { $(this).css('transform', 'scale(1)'); }
+      );
+    });
+  </script>
+
+</body>
+</html>

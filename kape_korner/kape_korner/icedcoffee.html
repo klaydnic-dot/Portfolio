@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kape Korner - Iced Coffee & Latte</title>
+  <link rel="stylesheet" href="categories.css">
+<link rel="stylesheet" href="coffee.css">
+  <script src="jquery.js"></script>
+</head>
+<body>
+
+  <h1>Kape Korner - Iced Coffee & Latte</h1>
+
+  <div class="container">
+    <div class="menu-column">
+      <div class="menu-title">Iced Coffee</div>
+      <div class="menu-grid" id="icedcoffeeGrid"></div>
+
+      <div class="menu-title">Latte</div>
+      <div class="menu-grid" id="latteGrid"></div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <h2>Select a Drink</h2>
+      <p class="price">Prices will show here</p>
+      <div class="size-selector" id="sizeSelector" style="display: none;"></div>
+      <p class="description">Click an item on the left to see details.</p>
+      <ul class="ingredients" style="display: none;"></ul>
+      <ul class="allergens" style="display: none;"></ul>
+      <button class="add-to-cart" id="addToCart" style="display: none;">Add to Cart</button>
+    </div>
+  </div>
+
+  <a href="index.html#menu" class="back-btn">← Back to Categories</a>
+  
+  <script>
+    // Product data
+    const icedCoffee = [
+      {
+        id: 'ic1',
+        name: 'Americano',
+        type: 'Iced Coffee',
+        prices: {
+          '16oz': 39,
+          '22oz': 49
+        },
+        description: 'Strong and smooth classic Americano over ice - the perfect balance of bold espresso and cool refreshment.',
+        ingredients: [
+          "Double shot of espresso",
+          "Cold water",
+          "Ice cubes",
+          "Optional sugar/sweetener"
+        ],
+        allergens: [
+          "None (unless milk/sweetener added)"
+        ],
+        image: 'images/americano.svg'
+      },
+      {
+        id: 'ic2',
+        name: 'Mocha',
+        type: 'Iced Coffee',
+        prices: {
+          '16oz': 39,
+          '22oz': 49
+        },
+        description: 'Rich chocolate meets bold espresso in this decadent iced coffee treat.',
+        ingredients: [
+          "Espresso",
+          "Chocolate syrup",
+          "Milk",
+          "Ice",
+          "Whipped cream (optional)"
+        ],
+        allergens: [
+          "Dairy",
+          "Chocolate"
+        ],
+        image: 'images/mochaiced.svg'
+      },
+      {
+        id: 'ic3',
+        name: 'Macchiato',
+        type: 'Iced Coffee',
+        prices: {
+          '16oz': 39,
+          '22oz': 49
+        },
+        description: 'Espresso "stained" with a dollop of frothy milk over ice - a perfect layered coffee experience.',
+        ingredients: [
+          "Espresso",
+          "Steamed milk foam",
+          "Ice",
+          "Caramel drizzle (optional)"
+        ],
+        allergens: [
+          "Dairy"
+        ],
+        image: 'images/macchiato.svg'
+      },
+      {
+        id: 'ic4',
+        name: 'Matcha',
+        type: 'Iced Coffee',
+        prices: {
+          '16oz': 39,
+          '22oz': 49
+        },
+        description: 'Vibrant green tea flavor blended with milk and ice for a refreshing caffeine boost.',
+        ingredients: [
+          "Premium matcha powder",
+          "Milk",
+          "Ice",
+          "Sweetener (optional)"
+        ],
+        allergens: [
+          "Dairy (unless non-dairy milk used)"
+        ],
+        image: 'images/Matcha.svg'
+      },
+      {
+        id: 'ic5',
+        name: 'Cappuccino',
+        type: 'Iced Coffee',
+        prices: {
+          '16oz': 39,
+          '22oz': 49
+        },
+        description: 'The classic cappuccino served chilled with a perfect foam-to-espresso ratio.',
+        ingredients: [
+          "Espresso",
+          "Steamed milk",
+          "Milk foam",
+          "Ice",
+          "Cocoa powder dusting"
+        ],
+        allergens: [
+          "Dairy"
+        ],
+        image: 'images/Capuccino.svg'
+      }
+    ];
+
+    const latteFlavors = [
+      {
+        id: 'lt1',
+        name: 'Salted Caramel Latte',
+        type: 'Latte',
+        prices: {
+          '16oz': 59
+        },
+        description: 'Sweet caramel with a pinch of sea salt in creamy latte form - a perfect balance of flavors.',
+        ingredients: [
+          "Espresso",
+          "Steamed milk",
+          "Salted caramel syrup",
+          "Caramel drizzle",
+          "Sea salt garnish"
+        ],
+        allergens: [
+          "Dairy",
+          "Caramel"
+        ],
+        image: 'images/saltedCaramel.svg'
+      },
+      {
+        id: 'lt2',
+        name: 'Vanilla Latte',
+        type: 'Latte',
+        prices: {
+          '16oz': 59
+        },
+        description: 'Smooth vanilla sweetness complements the bold espresso in this classic favorite.',
+        ingredients: [
+          "Espresso",
+          "Steamed milk",
+          "Vanilla syrup",
+          "Vanilla bean garnish (optional)"
+        ],
+        allergens: [
+          "Dairy",
+          "Vanilla"
+        ],
+        image: 'images/vanilla.svg'
+      },
+      {
+        id: 'lt3',
+        name: 'Hazelnut Latte',
+        type: 'Latte',
+        prices: {
+          '16oz': 59
+        },
+        description: 'Nutty hazelnut flavor blended with rich espresso and creamy milk.',
+        ingredients: [
+          "Espresso",
+          "Steamed milk",
+          "Hazelnut syrup",
+          "Crushed hazelnuts (garnish)"
+        ],
+        allergens: [
+          "Dairy",
+          "Nuts"
+        ],
+        image: 'images/hazelnut.svg'
+      },
+      {
+        id: 'lt4',
+        name: 'Butterscotch Latte',
+        type: 'Latte',
+        prices: {
+          '16oz': 59
+        },
+        description: 'Rich butterscotch flavor with smooth espresso and velvety milk.',
+        ingredients: [
+          "Espresso",
+          "Steamed milk",
+          "Butterscotch syrup",
+          "Butterscotch chips (garnish)"
+        ],
+        allergens: [
+          "Dairy",
+          "Butterscotch"
+        ],
+        image: 'images/butterS.svg'
+      }
+    ];
+
+    // DOM elements
+    const icedcoffeeGrid = document.getElementById('icedcoffeeGrid');
+    const latteGrid = document.getElementById('latteGrid');
+    const detailPanel = document.getElementById('detailPanel');
+    const sizeSelector = document.getElementById('sizeSelector');
+    const addToCartBtn = document.getElementById('addToCart');
+    
+    // Current selected item
+    let selectedItem = null;
+    let selectedSize = null;
+
+    // Populate menu grids
+    icedCoffee.forEach(item => createCard(item, icedcoffeeGrid));
+    latteFlavors.forEach(item => createCard(item, latteGrid));
+
+    // Create card function
+    function createCard(item, grid) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      
+      // Determine price range text
+      let priceText;
+      if (item.prices['22oz']) {
+        priceText = `₱${item.prices['16oz']} - ₱${item.prices['22oz']}`;
+      } else {
+        priceText = `₱${item.prices['16oz']}`;
+      }
+      
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p class="price">${priceText}</p>
+      `;
+      card.addEventListener('click', () => showItemDetails(item));
+      grid.appendChild(card);
+    }
+
+    // Show item details
+    function showItemDetails(item) {
+      selectedItem = item;
+      selectedSize = null;
+      
+      let sizeSelectorHTML = '';
+      let hasMultipleSizes = item.prices['22oz'];
+      
+      if (hasMultipleSizes) {
+        sizeSelectorHTML = `
+          <div class="size-selector" id="sizeSelector">
+            <button data-size="16oz">16oz - ₱${item.prices['16oz']}</button>
+            <button data-size="22oz">22oz - ₱${item.prices['22oz']}</button>
+          </div>
+        `;
+      } else {
+        selectedSize = '16oz';
+      }
+      
+      detailPanel.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h2>${item.name}</h2>
+        <div class="coffee-type">${item.type}</div>
+        ${sizeSelectorHTML}
+        <p class="description">${item.description}</p>
+        <ul class="ingredients"><strong>Ingredients:</strong> ${
+          item.ingredients.map(ing => `<li>${ing}</li>`).join('')
+        }</ul>
+        <ul class="allergens"><strong>Allergens:</strong> ${
+          item.allergens.map(al => `<li>${al}</li>`).join('')
+        }</ul>
+        <button class="add-to-cart" id="addToCart" ${
+          hasMultipleSizes ? 'disabled' : ''
+        }>${hasMultipleSizes ? 'Select size first' : `Add to Cart - ₱${item.prices['16oz']}`}</button>
+      `;
+      
+      if (hasMultipleSizes) {
+        // Add event listeners to size buttons
+        document.querySelectorAll('#sizeSelector button').forEach(button => {
+          button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            document.querySelectorAll('#sizeSelector button').forEach(btn => {
+              btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Enable add to cart button
+            document.getElementById('addToCart').disabled = false;
+            document.getElementById('addToCart').textContent = 
+              `Add to Cart - ₱${item.prices[this.dataset.size]}`;
+            
+            // Set selected size
+            selectedSize = this.dataset.size;
+          });
+        });
+      }
+      
+      // Add to cart button
+      document.getElementById('addToCart').addEventListener('click', addToCart);
+    }
+
+    // Add to cart function
+    function addToCart() {
+      if (!selectedItem) return;
+      
+      const cartItem = {
+        id: `${selectedItem.id}-${selectedSize || '16oz'}`,
+        name: `${selectedItem.name} (${selectedItem.type})`,
+        size: selectedSize || '16oz',
+        price: `₱${selectedItem.prices[selectedSize || '16oz']}`,
+        image: selectedItem.image
+      };
+      
+      // Get existing cart from localStorage or create new one
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      // Check if item already exists in cart
+      const existingItemIndex = cart.findIndex(item => item.id === cartItem.id);
+      
+      if (existingItemIndex >= 0) {
+        // Item exists, you could update quantity here if needed
+        alert('This item is already in your cart!');
+      } else {
+        // Add new item to cart
+        cart.push(cartItem);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`${selectedItem.name} (${selectedSize || '16oz'}) added to cart!`);
+        
+        // Update cart count in parent window
+        if (window.opener) {
+          window.opener.postMessage({type: 'cartUpdate', count: cart.length}, '*');
+        }
+      }
+    }
+
+    // jQuery for animations
+    $(document).ready(function() {
+      $('.item-card').hover(
+        function() {
+          $(this).css('transform', 'scale(1.02)');
+        },
+        function() {
+          $(this).css('transform', 'scale(1)');
+        }
+      );
+    });
+
+    // Listen for messages from parent window (for cart updates)
+    window.addEventListener('message', function(event) {
+      if (event.data.type === 'cartUpdate') {
+        // You could update something here if needed
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorite Albums - Taylor Swift</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #2e6f40;
+            font-size: 28px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        h1::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #2e6f40;
+            margin: 10px auto 0 auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 25px;
+        }
+        
+        /* Interactive Label Reset to act as standard clickable cards */
+        .card-trigger {
+            display: block;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 100%;
+        }
+        .card-trigger:hover .card {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+        .image-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #e0e0e0;
+            overflow: hidden;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .title {
+            padding: 15px 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2e6f40;
+            background-color: #ffffff;
+            margin: 0;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hidden Core Functional Inputs */
+        .modal-state {
+            display: none;
+        }
+
+        /* CSS-Driven Modal Overlay Core Engine Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 14px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .modal-content img {
+          width: 100%;
+          aspect-ratio: 1 / 1;
+          object-fit: cover;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .modal-content h3 {
+          margin-top: 20px;
+          font-size: 22px;
+          color: #2e6f40;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background-color: #2e6f40;
+            color: #ffffff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.2s;
+        }
+
+        .modal-close-btn:hover {
+          background-color: #1e4a2b;
+        }
+
+        /* Sibling Selector State Triggers: When checked, show corresponding overlay */
+        .modal-state:checked ~ .modal-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-state:checked ~ .modal-overlay .modal-content {
+            transform: scale(1);
+        }
+
+        @media (max-width: 1024px) {
+            .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Favorite Albums - Taylor Swift</h1>
+        
+        <div class="grid">
+            
+            <div>
+                <input type="checkbox" id="modal-album-1" class="modal-state">
+                <label for="modal-album-1" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="1.jpg" alt="Taylor Swift">
+                        </div>
+                        <p class="title">Taylor Swift</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-1" class="modal-close-btn">&times;</label>
+                        <img src="1.jpg" alt="Taylor Swift">
+                        <h3>Taylor Swift</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-2" class="modal-state">
+                <label for="modal-album-2" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="2.jpg" alt="Fearless">
+                        </div>
+                        <p class="title">Fearless</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-2" class="modal-close-btn">&times;</label>
+                        <img src="2.jpg" alt="Fearless">
+                        <h3>Fearless</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-3" class="modal-state">
+                <label for="modal-album-3" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="3.jpg" alt="Speak Now">
+                        </div>
+                        <p class="title">Speak Now</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-3" class="modal-close-btn">&times;</label>
+                        <img src="3.jpg" alt="Speak Now">
+                        <h3>Speak Now</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-4" class="modal-state">
+                <label for="modal-album-4" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="4.jpg" alt="Red">
+                        </div>
+                        <p class="title">Red</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-4" class="modal-close-btn">&times;</label>
+                        <img src="4.jpg" alt="Red">
+                        <h3>Red</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-5" class="modal-state">
+                <label for="modal-album-5" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="5.jpg" alt="1989">
+                        </div>
+                        <p class="title">1989</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-5" class="modal-close-btn">&times;</label>
+                        <img src="5.jpg" alt="1989">
+                        <h3>1989</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-6" class="modal-state">
+                <label for="modal-album-6" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="6.jpg" alt="reputation">
+                        </div>
+                        <p class="title">reputation</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-6" class="modal-close-btn">&times;</label>
+                        <img src="6.jpg" alt="reputation">
+                        <h3>reputation</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-7" class="modal-state">
+                <label for="modal-album-7" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="7.jpg" alt="Lover">
+                        </div>
+                        <p class="title">Lover</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-7" class="modal-close-btn">&times;</label>
+                        <img src="7.jpg" alt="Lover">
+                        <h3>Lover</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-8" class="modal-state">
+                <label for="modal-album-8" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="8.jpg" alt="folklore">
+                        </div>
+                        <p class="title">folklore</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-8" class="modal-close-btn">&times;</label>
+                        <img src="8.jpg" alt="folklore">
+                        <h3>folklore</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-9" class="modal-state">
+                <label for="modal-album-9" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="9.jpg" alt="evermore">
+                        </div>
+                        <p class="title">evermore</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-9" class="modal-close-btn">&times;</label>
+                        <img src="9.jpg" alt="evermore">
+                        <h3>evermore</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-10" class="modal-state">
+                <label for="modal-album-10" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="10.jpg" alt="Midnights">
+                        </div>
+                        <p class="title">Midnights</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-10" class="modal-close-btn">&times;</label>
+                        <img src="10.jpg" alt="Midnights">
+                        <h3>Midnights</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-11" class="modal-state">
+                <label for="modal-album-11" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="11.jpg" alt="The Tortured Poets Department">
+                        </div>
+                        <p class="title">The Tortured Poets Department</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-11" class="modal-close-btn">&times;</label>
+                        <img src="11.jpg" alt="The Tortured Poets Department">
+                        <h3>The Tortured Poets Department</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-12" class="modal-state">
+                <label for="modal-album-12" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="12.jpg" alt="The Life of a Showgirl">
+                        </div>
+                        <p class="title">The Life of a Showgirl</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-12" class="modal-close-btn">&times;</label>
+                        <img src="12.jpg" alt="The Life of a Showgirl">
+                        <h3>The Life of a Showgirl</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-13" class="modal-state">
+                <label for="modal-album-13" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="13.jpg" alt="Fearless Taylor's Version">
+                        </div>
+                        <p class="title">Fearless Taylor's Version</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-13" class="modal-close-btn">&times;</label>
+                        <img src="13.jpg" alt="Fearless Taylor's Version">
+                        <h3>Fearless Taylor's Version</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-14" class="modal-state">
+                <label for="modal-album-14" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="14.jpg" alt="Speak Now Taylor's Version">
+                        </div>
+                        <p class="title">Speak Now Taylor's Version</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-14" class="modal-close-btn">&times;</label>
+                        <img src="14.jpg" alt="Speak Now Taylor's Version">
+                        <h3>Speak Now Taylor's Version</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <input type="checkbox" id="modal-album-15" class="modal-state">
+                <label for="modal-album-15" class="card-trigger">
+                    <div class="card">
+                        <div class="image-container">
+                            <img src="15.jpg" alt="1989 Taylor's Version">
+                        </div>
+                        <p class="title">1989 Taylor's Version</p>
+                    </div>
+                </label>
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="modal-album-15" class="modal-close-btn">&times;</label>
+                        <img src="15.jpg" alt="1989 Taylor's Version">
+                        <h3>1989 Taylor's Version</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

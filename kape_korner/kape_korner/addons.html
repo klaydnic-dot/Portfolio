@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kape Korner - Add-ons</title>
+  <link rel="stylesheet" href="categories.css">
+  <link rel="stylesheet" href="add-ons.css">
+  <script src="jquery.js"></script>
+
+</head>
+<body>
+
+  <h1>Kape Korner - Add-ons</h1>
+
+  <div class="container">
+    <div class="menu-grid" id="menuGrid">
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <h2>Select Add-on</h2>
+      <p class="price">Prices will show here</p>
+      <div class="addon-options" id="addonOptions" style="display: none;">
+        <label>
+          <input type="checkbox" id="addToDrink"> Add to current drink
+        </label>
+        <label>
+          <input type="checkbox" id="sideOrder"> Order as side
+        </label>
+      </div>
+      <div class="quantity-selector" id="quantitySelector" style="display: none;">
+        <button data-quantity="1">1</button>
+        <button data-quantity="2">2</button>
+        <button data-quantity="3">3</button>
+      </div>
+      <p class="description">Click an item on the left to see details.</p>
+      <ul class="ingredients" style="display: none;"></ul>
+      <ul class="allergens" style="display: none;"></ul>
+      <button class="add-to-cart" id="addToCart" style="display: none;">Add to Cart</button>
+    </div>
+  </div>
+
+  <a href="index.html#menu" class="back-btn">← Back to Categories</a>
+  
+  <script>
+    // Product data
+    const addons = [
+      {
+        id: 'ao1',
+        name: 'Pearl',
+        price: 10,
+        description: 'Classic chewy tapioca pearls that add texture to your drink.',
+        ingredients: [
+          "Tapioca starch",
+          "Brown sugar",
+          "Water"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/addons.svg'
+      },
+      {
+        id: 'ao2',
+        name: 'Crystal',
+        price: 10,
+        description: 'Clear, jelly-like bubbles that burst with flavor.',
+        ingredients: [
+          "Agar powder",
+          "Water",
+          "Sugar",
+          "Fruit extract (for flavor)"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/crystal.svg'
+      },
+      {
+        id: 'ao3',
+        name: 'Coffee Jelly',
+        price: 10,
+        description: 'Cubes of coffee-infused jelly for an extra caffeine kick.',
+        ingredients: [
+          "Coffee",
+          "Gelatin",
+          "Sugar",
+          "Water"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/jelly.svg'
+      },
+      {
+        id: 'ao4',
+        name: 'Crushed Oreo',
+        price: 10,
+        description: 'Crushed chocolate cookies that add crunch and sweetness.',
+        ingredients: [
+          "Oreo cookies",
+          "Sugar"
+        ],
+        allergens: [
+          "Gluten",
+          "Dairy",
+          "Soy"
+        ],
+        image: 'images/oreo.svg'
+      },
+      {
+        id: 'ao5',
+        name: 'Cheesecake',
+        price: 10,
+        description: 'Creamy cheesecake bits or syrup for a rich flavor.',
+        ingredients: [
+          "Cream cheese",
+          "Sugar",
+          "Graham cracker crumbs",
+          "Butter"
+        ],
+        allergens: [
+          "Dairy",
+          "Gluten",
+          "Egg"
+        ],
+        image: 'images/cheesecakesyrup.svg'
+      },
+      {
+        id: 'ao6',
+        name: 'Caramel Syrup',
+        price: 10,
+        description: 'Sweet caramel drizzle to enhance your drink.',
+        ingredients: [
+          "Sugar",
+          "Water",
+          "Butter",
+          "Cream",
+          "Vanilla extract"
+        ],
+        allergens: [
+          "Dairy"
+        ],
+        image: 'images/caramel.svg'
+      },
+      {
+        id: 'ao7',
+        name: 'Chocolate Syrup',
+        price: 10,
+        description: 'Rich chocolate syrup for a decadent touch.',
+        ingredients: [
+          "Cocoa powder",
+          "Sugar",
+          "Water",
+          "Vanilla extract",
+          "Salt"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/chocolatesyrup.svg'
+      },
+      {
+        id: 'ao8',
+        name: 'Extra Shot',
+        price: 10,
+        description: 'Additional espresso shot for more caffeine.',
+        ingredients: [
+          "Coffee beans",
+          "Water"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/extra.svg'
+      }
+    ];
+
+    // DOM elements
+    const menuGrid = document.getElementById('menuGrid');
+    const detailPanel = document.getElementById('detailPanel');
+    const addonOptions = document.getElementById('addonOptions');
+    const quantitySelector = document.getElementById('quantitySelector');
+    const addToCartBtn = document.getElementById('addToCart');
+    
+    // Current selected item
+    let selectedItem = null;
+    let selectedQuantity = 1;
+    let addToDrink = false;
+
+    // Populate menu grid
+    addons.forEach(addon => {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `
+        <img src="${addon.image}" alt="${addon.name}">
+        <h3>${addon.name}</h3>
+        <p class="price">₱${addon.price}</p>
+      `;
+      card.addEventListener('click', () => showAddonDetails(addon));
+      menuGrid.appendChild(card);
+    });
+
+    // Show addon details
+    function showAddonDetails(addon) {
+      selectedItem = addon;
+      selectedQuantity = 1;
+      addToDrink = false;
+      
+      detailPanel.innerHTML = `
+        <img src="${addon.image}" alt="${addon.name}">
+        <h2>${addon.name}</h2>
+        <div class="addon-options" id="addonOptions">
+          <label>
+            <input type="checkbox" id="addToDrink"> Add to current drink
+          </label>
+          <label>
+            <input type="checkbox" id="sideOrder"> Order as side
+          </label>
+        </div>
+        <div class="quantity-selector" id="quantitySelector">
+          <button data-quantity="1">1</button>
+          <button data-quantity="2">2</button>
+          <button data-quantity="3">3</button>
+        </div>
+        <p class="description">${addon.description}</p>
+        <ul class="ingredients"><strong>Ingredients:</strong> ${
+          addon.ingredients.map(ing => `<li>${ing}</li>`).join('')
+        }</ul>
+        <ul class="allergens"><strong>Allergens:</strong> ${
+          addon.allergens.map(al => `<li>${al}</li>`).join('')
+        }</ul>
+        <button class="add-to-cart" id="addToCart">Add to Cart - ₱${addon.price * selectedQuantity}</button>
+      `;
+      
+      // Set first quantity button as active
+      document.querySelector('#quantitySelector button[data-quantity="1"]').classList.add('active');
+      
+      // Add event listeners to quantity buttons
+      document.querySelectorAll('#quantitySelector button').forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          document.querySelectorAll('#quantitySelector button').forEach(btn => {
+            btn.classList.remove('active');
+          });
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Update selected quantity
+          selectedQuantity = parseInt(this.dataset.quantity);
+          
+          // Update add to cart button price
+          document.getElementById('addToCart').textContent = 
+            `Add to Cart - ₱${selectedItem.price * selectedQuantity}`;
+        });
+      });
+      
+      // Add event listeners to checkboxes
+      document.getElementById('addToDrink').addEventListener('change', function() {
+        addToDrink = this.checked;
+        if (this.checked) {
+          document.getElementById('sideOrder').checked = false;
+        }
+      });
+      
+      document.getElementById('sideOrder').addEventListener('change', function() {
+        if (this.checked) {
+          document.getElementById('addToDrink').checked = false;
+          addToDrink = false;
+        }
+      });
+      
+      // Add to cart button
+      document.getElementById('addToCart').addEventListener('click', addToCart);
+    }
+
+    // Add to cart function
+    function addToCart() {
+      if (!selectedItem) return;
+      
+      const cartItem = {
+        id: `${selectedItem.id}-${selectedQuantity}-${addToDrink ? 'drink' : 'side'}`,
+        name: selectedItem.name,
+        type: addToDrink ? 'Added to drink' : 'Side order',
+        quantity: selectedQuantity,
+        price: `₱${selectedItem.price * selectedQuantity}`,
+        image: selectedItem.image
+      };
+      
+      // Get existing cart from localStorage or create new one
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      // Check if similar item already exists in cart
+      const existingItemIndex = cart.findIndex(item => 
+        item.id === cartItem.id
+      );
+      
+      if (existingItemIndex >= 0) {
+        // Item exists, update quantity
+        cart[existingItemIndex].quantity += selectedQuantity;
+        cart[existingItemIndex].price = `₱${selectedItem.price * cart[existingItemIndex].quantity}`;
+      } else {
+        // Add new item to cart
+        cart.push(cartItem);
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${selectedQuantity} ${selectedItem.name} ${addToDrink ? 'added to drink' : 'as side order'} added to cart!`);
+      
+      // Update cart count in parent window
+      if (window.opener) {
+        window.opener.postMessage({type: 'cartUpdate', count: cart.length}, '*');
+      }
+    }
+
+    // jQuery for animations
+    $(document).ready(function() {
+      $('.item-card').hover(
+        function() {
+          $(this).css('transform', 'scale(1.02)');
+        },
+        function() {
+          $(this).css('transform', 'scale(1)');
+        }
+      );
+    });
+
+    // Listen for messages from parent window (for cart updates)
+    window.addEventListener('message', function(event) {
+      if (event.data.type === 'cartUpdate') {
+        // You could update something here if needed
+      }
+    });
+  </script>
+</body>
+</html>

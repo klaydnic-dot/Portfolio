@@ -1,0 +1,22 @@
+
+    .addon-options {
+      margin: 15px 0;
+    }
+    
+    .addon-options label {
+      display: block;
+      margin-bottom: 8px;
+    }
+    
+    .quantity-selector {
+      margin: 15px 0;
+    }
+    
+    .quantity-selector button {
+      padding: 5px 10px;
+      margin-right: 5px;
+      background-color: #F5E8D4;
+      border: 1px solid #5C3A1B;
+      border-radius: 5px;
+      cursor: pointer;
+    }

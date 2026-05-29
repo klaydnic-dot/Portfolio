@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kape Korner - Fruit Tea</title>
+  <link rel="stylesheet" href="categories.css">
+ <script src="jquery.js"></script>
+</head>
+<body>
+
+  <h1>Kape Korner - Fruit Tea</h1>
+
+  <div class="container">
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div class="detail-panel" id="detailPanel">
+      <h2>Select a flavor</h2>
+      <p class="price">Prices will show here</p>
+      <div class="size-selector" id="sizeSelector" style="display: none;"></div>
+      <p class="description">Click an item on the left to see details.</p>
+      <div class="list-section" id="ingredientsSection" style="display:none;">
+        <strong>Ingredients:</strong>
+        <ul id="ingredientsList"></ul>
+      </div>
+      <div class="list-section" id="allergensSection" style="display:none;">
+        <strong>Allergens:</strong>
+        <ul id="allergensList"></ul>
+      </div>
+      <button class="add-to-cart" id="addToCart" disabled>Select size first</button>
+    </div>
+  </div>
+
+  <a href="index.html#menu" class="back-btn">← Back to Categories</a>
+
+  <script>
+    const flavors = [
+      {
+        name: 'Lemon',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Crisp and citrusy, lemon tea is the ultimate refresher — bright, tangy, and perfect for cooling down any day.',
+        ingredients: [
+          "Water",
+          "Lemon juice",
+          "Sugar",
+          "Black tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/lemon.svg'
+      },
+      {
+        name: 'Lychee',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Delicate and fragrant, this tea captures the subtly sweet and floral notes of fresh lychee for a smooth, elegant flavor.',
+        ingredients: [
+          "Water",
+          "Lychee juice",
+          "Sugar",
+          "Green tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/lychee.svg'
+      },
+      {
+        name: 'Strawberry',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Sweet, smooth, and berry-licious. This fruity tea brings the flavor of sun-kissed strawberries in a light and juicy brew.',
+        ingredients: [
+          "Water",
+          "Strawberry puree",
+          "Sugar",
+          "Black tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/straw.svg'
+      },
+      {
+        name: 'Green Apple',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'A crisp, tart twist! Green apple tea is tangy, juicy, and super refreshing — like biting into a freshly picked apple.',
+        ingredients: [
+          "Water",
+          "Green apple juice",
+          "Sugar",
+          "Green tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/greenApp.svg'
+      },
+      {
+        name: 'Kiwi',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Exotic and lightly tart, kiwi tea adds a tropical zing that’s both refreshing and unique. A must-try for fruit lovers!',
+        ingredients: [
+          "Water",
+          "Kiwi juice",
+          "Sugar",
+          "Green tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/kiwi.svg'
+      },
+      {
+        name: 'Passion Fruit',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Zesty and vibrant, passion fruit tea delivers a bold, tangy kick balanced with natural sweetness. A refreshing pick-me-up!',
+        ingredients: [
+          "Water",
+          "Passion fruit juice",
+          "Sugar",
+          "Black tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/passion.svg'
+      },
+      {
+        name: 'Blueberry',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Sweet, slightly tart, and berry-rich. Blueberry tea brings a vibrant burst of flavor to your favorite chilled brew.',
+        ingredients: [
+          "Water",
+          "Blueberry juice",
+          "Sugar",
+          "Black tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/blue.svg'
+      },
+      {
+        name: 'Mango',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Tropical and juicy, this sunshine-sweet tea bursts with the rich flavor of ripe mangoes — a golden escape in every sip.',
+        ingredients: [
+          "Water",
+          "Mango juice",
+          "Sugar",
+          "Green tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/mango.svg'
+      },
+      {
+        name: 'Honey Peach',
+        prices: { '16oz': 39, '22oz': 49 },
+        description: 'Soft, sweet peaches drizzled with golden honey — a smooth and mellow blend that’s comforting, calming, and oh-so-satisfying.',
+        ingredients: [
+          "Water",
+          "Peach juice",
+          "Honey",
+          "Green tea",
+          "Ice"
+        ],
+        allergens: [
+          "None"
+        ],
+        image: 'images/honey.svg'
+      }
+    ];
+
+    const menuGrid = document.getElementById('menuGrid');
+    const detailPanel = document.getElementById('detailPanel');
+    const sizeSelector = document.getElementById('sizeSelector');
+    const addToCartBtn = document.getElementById('addToCart');
+    const ingredientsSection = document.getElementById('ingredientsSection');
+    const allergensSection = document.getElementById('allergensSection');
+    const ingredientsList = document.getElementById('ingredientsList');
+    const allergensList = document.getElementById('allergensList');
+
+    let selectedItem = null;
+    let selectedSize = null;
+
+    // Populate menu grid with cards for each flavor
+    flavors.forEach(flavor => {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `
+        <img src="${flavor.image}" alt="${flavor.name}">
+        <h3>${flavor.name}</h3>
+        <p class="price">₱${flavor.prices['16oz']} - ₱${flavor.prices['22oz']}</p>
+      `;
+      card.onclick = () => showItemDetails(flavor);
+      menuGrid.appendChild(card);
+    });
+
+    function showItemDetails(item) {
+      selectedItem = item;
+      selectedSize = null;
+
+      detailPanel.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h2>${item.name}</h2>
+        <div class="size-selector" id="sizeSelector">
+          <button data-size="16oz">16oz - ₱${item.prices['16oz']}</button>
+          <button data-size="22oz">22oz - ₱${item.prices['22oz']}</button>
+        </div>
+        <p class="description">${item.description}</p>
+      `;
+
+      // Add ingredients and allergens sections below description in detail panel
+      detailPanel.insertAdjacentHTML('beforeend', `
+        <div class="list-section" id="ingredientsSection">
+          <strong>Ingredients:</strong>
+          <ul id="ingredientsList"></ul>
+        </div>
+        <div class="list-section" id="allergensSection">
+          <strong>Allergens:</strong>
+          <ul id="allergensList"></ul>
+        </div>
+      `);
+
+      // Fill ingredients list
+      const ingrList = document.getElementById('ingredientsList');
+      ingrList.innerHTML = item.ingredients ? item.ingredients.map(ing => `<li>${ing}</li>`).join('') : '<li>Not listed</li>';
+
+      // Fill allergens list
+      const allergList = document.getElementById('allergensList');
+      allergList.innerHTML = item.allergens ? item.allergens.map(al => `<li>${al}</li>`).join('') : '<li>None listed</li>';
+
+      // Add event listeners to size buttons
+      document.querySelectorAll('#sizeSelector button').forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          document.querySelectorAll('#sizeSelector button').forEach(btn => {
+            btn.classList.remove('active');
+          });
+
+          // Add active class to clicked button
+          this.classList.add('active');
+
+          // Enable add to cart button
+          addToCartBtn.disabled = false;
+          addToCartBtn.textContent = `Add to Cart - ₱${item.prices[this.dataset.size]}`;
+
+          // Set selected size
+          selectedSize = this.dataset.size;
+        });
+      });
+
+      // Reset add to cart button
+      addToCartBtn.disabled = true;
+      addToCartBtn.textContent = 'Select size first';
+      addToCartBtn.onclick = addToCart;
+      detailPanel.appendChild(addToCartBtn);
+    }
+
+    function addToCart() {
+      if (!selectedItem || !selectedSize) return;
+
+      const cartItem = {
+        name: selectedItem.name,
+        size: selectedSize,
+        price: `₱${selectedItem.prices[selectedSize]}`,
+        image: selectedItem.image
+      };
+
+      // Get existing cart from localStorage or create new one
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // Check if item already exists in cart
+      const existingItemIndex = cart.findIndex(item => item.name === cartItem.name && item.size === cartItem.size);
+
+      if (existingItemIndex >= 0) {
+        alert('This item is already in your cart!');
+      } else {
+        cart.push(cartItem);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`${selectedItem.name} (${selectedSize}) added to cart!`);
+      }
+    }
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Grand Virtual Gallery | Interactive Exhibition</title>
+  <style>
+    :root {
+      --bg-color: #050505;
+      --card-bg: #0d0d0d;
+      --gold-bright: #dfb73c;
+      --gold-dim: #9a7b1c;
+      --lamp-gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+      --volumetric-light: conic-gradient(from 145deg at 50% 0%, rgba(223, 183, 60, 0.22) 0deg, transparent 70deg);
+      --text-main: #fcfbf7;
+      --text-muted: #8e8c84;
+      --curtain-red: #6e0000;
+      --curtain-dark: #260000;
+      --transition-royal: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Georgia', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Premium Enticing Landing Gate */
+    .landing-gate {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #141310 0%, #030302 100%);
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+      padding: 20px;
+    }
+
+    .landing-gate::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1000') center/cover no-repeat;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .landing-gate.dismissed {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.08);
+    }
+
+    .foyer-frame {
+      border: 1px solid rgba(223, 183, 60, 0.2);
+      padding: 60px 40px;
+      text-align: center;
+      max-width: 800px;
+      background: rgba(10, 10, 10, 0.7);
+      box-shadow: 0 30px 100px rgba(0,0,0,0.8), inset 0 0 40px rgba(223, 183, 60, 0.02);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    /* Decorative Foyer Frame Corners */
+    .foyer-frame::before, .foyer-frame::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      border: 2px solid var(--gold-bright);
+    }
+    .foyer-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .foyer-frame::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+    .foyer-tagline {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 6px;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .landing-gate h1 {
+      font-size: 3.8rem;
+      color: var(--text-main);
+      background: linear-gradient(to bottom, #ffffff 40%, #c5a030 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .landing-gate p {
+      font-size: 1.25rem;
+      color: #b5b2a9;
+      line-height: 1.8;
+      margin-bottom: 45px;
+      font-style: italic;
+    }
+
+    .enter-gallery-btn {
+      background: transparent;
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      padding: 18px 50px;
+      font-size: 0.95rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-royal);
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 600;
+    }
+
+    .enter-gallery-btn:hover {
+      color: #050505;
+      background: var(--gold-bright);
+      box-shadow: 0 0 40px rgba(223, 183, 60, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Core Application Wrapper */
+    .app-content {
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .app-content.visible {
+      opacity: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 40px 20px;
+    }
+
+    header h2 {
+      font-size: 2.8rem;
+      letter-spacing: 4px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Main Exhibition Space Layout */
+    .exhibition-floor {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 40px 80px 40px;
+    }
+
+    /* Spoliarium Spotlight Showcase */
+    .main-event-wrapper {
+      width: 100%;
+      margin-bottom: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .main-event-wrapper .section-label {
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .spoliarium-lamp {
+      width: 220px;
+      height: 20px;
+      background: var(--lamp-gold);
+      border-radius: 6px 6px 2px 2px;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.4);
+    }
+
+    .spoliarium-lamp::after {
+      content: '';
+      position: absolute;
+      top: 19px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 480px;
+      background: conic-gradient(from 125deg at 50% 0%, rgba(223, 183, 60, 0.25) 0deg, transparent 110deg);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .spoliarium-card {
+      background-color: var(--card-bg);
+      border: 20px solid #1c1a17;
+      border-image: linear-gradient(135deg, #2d2922 0%, #12110e 50%, #2d2922 100%) 20;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.95), 0 0 40px rgba(223, 183, 60, 0.05);
+      width: 100%;
+      max-width: 1000px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition-royal);
+    }
+
+    .spoliarium-card:hover {
+      transform: scale(1.015);
+      box-shadow: 0 40px 80px rgba(0,0,0,1), 0 0 50px rgba(223, 183, 60, 0.15);
+    }
+
+    .spoliarium-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8) contrast(1.1);
+      transition: var(--transition-royal);
+    }
+
+    .spoliarium-card:hover img {
+      filter: brightness(1.02) contrast(1.1);
+    }
+
+    /* Standard Museum Grid (4 Columns x 6 Rows) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 70px 45px;
+      border-top: 1px solid rgba(223, 183, 60, 0.1);
+      padding-top: 80px;
+    }
+
+    .frame-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .royal-lamp {
+      width: 60px;
+      height: 14px;
+      background: var(--lamp-gold);
+      border-radius: 4px 4px 1px 1px;
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.3);
+    }
+
+    .royal-lamp::after {
+      content: '';
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180%;
+      height: 220px;
+      background: var(--volumetric-light);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.95;
+    }
+
+    .painting-card {
+      background-color: var(--card-bg);
+      border: 14px solid #161513;
+      border-image: linear-gradient(to bottom, #25221c, #0d0c0a, #25221c) 14;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      cursor: pointer;
+      margin-top: 4px;
+      position: relative;
+      transition: var(--transition-royal);
+    }
+
+    .painting-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(223, 183, 60, 0.1);
+    }
+
+    .painting-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-royal);
+      filter: brightness(0.75) contrast(1.05);
+    }
+
+    .painting-card:hover img {
+      filter: brightness(1.02) contrast(1.05);
+    }
+
+    .museum-label {
+      margin-top: 20px;
+      text-align: center;
+      max-width: 95%;
+    }
+
+    .museum-label h3 {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .museum-label p {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Cinematic Stage Modal */
+    .overlay-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(2, 2, 2, 0.99);
+      z-index: 4000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .overlay-stage.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .theater-curtain {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--curtain-dark) 0%, var(--curtain-red) 50%, var(--curtain-dark) 100%);
+      background-size: 50px 100%;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.9);
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 4010;
+    }
+
+    .curtain-left { left: 0; transform: translateX(0); border-right: 3px solid #1a0000; }
+    .curtain-right { right: 0; transform: translateX(0); border-left: 3px solid #1a0000; }
+
+    .overlay-stage.active .curtain-left { transform: translateX(-100%); }
+    .overlay-stage.active .curtain-right { transform: translateX(100%); }
+
+    .stage-viewports {
+      display: flex;
+      width: 92%;
+      max-width: 1350px;
+      height: 82vh;
+      position: relative;
+      z-index: 4005;
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.5s ease 0.4s, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.4s;
+    }
+
+    .overlay-stage.active .stage-viewports {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .visual-viewport {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .showcase-lamp {
+      width: 140px;
+      height: 24px;
+      background: var(--lamp-gold);
+      border-radius: 6px 6px 0 0;
+      position: relative;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.6);
+    }
+
+    .showcase-lamp::after {
+      content: '';
+      position: absolute;
+      top: 23px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300%;
+      height: 600px;
+      background: conic-gradient(from 120deg at 50% 0%, rgba(223, 183, 60, 0.24) 0deg, transparent 120deg);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .showcase-frame {
+      border: 24px solid #1c1a17;
+      border-image: linear-gradient(135deg, #2d2922 0%, #12110e 50%, #2d2922 100%) 24;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.95);
+      background: #030303;
+      max-width: 100%;
+      max-height: calc(100% - 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .showcase-frame img {
+      max-width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+
+    .narrative-panel {
+      flex: 0.8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 60px;
+      border-left: 1px solid rgba(223,183,60,0.15);
+    }
+
+    .narrative-panel h2 {
+      font-size: 2.8rem;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .narrative-panel .meta-line {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    .narrative-panel .story-body {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #e5e2da;
+      text-align: justify;
+      overflow-y: auto;
+      padding-right: 20px;
+    }
+
+    .control-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 15, 15, 0.8);
+      border: 1px solid rgba(223, 183, 60, 0.3);
+      color: var(--text-main);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-royal);
+      z-index: 4020;
+    }
+
+    .control-btn:hover {
+      background: var(--gold-bright);
+      color: #000;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(223, 183, 60, 0.4);
+    }
+
+    .btn-prev { left: 40px; }
+    .btn-next { right: 40px; }
+
+    .close-btn {
+      position: absolute;
+      top: 35px;
+      right: 45px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 2.8rem;
+      cursor: pointer;
+      transition: var(--transition-royal);
+      z-index: 4020;
+    }
+
+    .close-btn:hover {
+      color: var(--gold-bright);
+      transform: rotate(90deg);
+    }
+
+    footer {
+      background: #000000;
+      border-top: 1px solid rgba(223, 183, 60, 0.15);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 30px;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1200px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 992px) {
+      .stage-viewports { flex-direction: column; height: 88vh; }
+      .visual-viewport { min-height: 40vh; }
+      .narrative-panel { padding: 30px 10px; border-left: none; border-top: 1px solid rgba(223,183,60,0.15); }
+      .narrative-panel h2 { font-size: 2rem; }
+      .showcase-frame img { max-height: 30vh; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .landing-gate h1 { font-size: 2.4rem; }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .exhibition-floor { padding: 0 20px 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="landing-gate" id="landingGate">
+    <div class="foyer-frame">
+      <div class="foyer-tagline">Private Virtual Exhibition</div>
+      <h1>The Grand Virtual Gallery</h1>
+      <p>"Art washes away from the soul the dust of everyday life." &mdash; Pablo Picasso</p>
+      <button class="enter-gallery-btn" onclick="dismissLandingGate()">Enter Exhibition Floor</button>
+    </div>
+  </div>
+
+  <div class="app-content" id="appContent">
+    <header>
+      <h2>The Exhibition Space</h2>
+      <p>Step through our curated collection of history's most renowned visual masterworks. Each canvas features realistic, dynamic overhead gallery lighting parameters.</p>
+    </header>
+
+    <main class="exhibition-floor">
+      
+      <section class="main-event-wrapper">
+        <div class="section-label">Featured Masterpiece</div>
+        <div class="spoliarium-lamp"></div>
+        <div class="spoliarium-card" id="spoliariumCard">
+          <img src="Y.jpg" alt="Spoliarium">
+        </div>
+        <div class="museum-label" style="margin-top: 25px;">
+          <h3 style="font-size: 1.5rem;">Spoliarium</h3>
+          <p style="font-size: 1rem;">Juan Luna</p>
+        </div>
+      </section>
+
+      <section class="gallery-grid" id="mainGalleryGrid">
+        </section>
+    </main>
+
+    <footer>
+      All Rights Reserved &copy; 2025 by Jervin Clyde Nicodemus
+    </footer>
+  </div>
+
+  <div class="overlay-stage" id="galleryOverlay" role="dialog" aria-modal="true">
+    <div class="theater-curtain curtain-left"></div>
+    <div class="theater-curtain curtain-right"></div>
+
+    <button class="close-btn" id="closeStageBtn">&times;</button>
+    <button class="control-btn btn-prev" id="prevStageBtn">&#10094;</button>
+    <button class="control-btn btn-next" id="nextStageBtn">&#10095;</button>
+
+    <div class="stage-viewports">
+      <div class="visual-viewport">
+        <div class="showcase-lamp"></div>
+        <div class="showcase-frame">
+          <img src="" id="showcaseImage" alt="Active Frame">
+        </div>
+      </div>
+      <div class="narrative-panel">
+        <h2 id="showcaseTitle">Masterpiece Title</h2>
+        <div class="meta-line" id="showcaseMeta">Artist &bull; Year</div>
+        <div class="story-body" id="showcaseStory">Historical Narrative context.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const masterpiecesData = [
+      { id: "Y", title: "Spoliarium", artist: "Juan Luna", year: "1884", story: "A monumental masterpiece that won the gold medal at the Exposición Nacional de Bellas Artes in Madrid. It depicts dying gladiators being dragged into the despoiled basement of the Roman amphitheater, serving as a powerful allegory for the suffering of the Filipino people under Spanish colonial rule." },
+      { id: "A", title: "Mona Lisa", artist: "Leonardo da Vinci", year: "1503", story: "Arguably the most famous portrait ecosystem globally. Her mysterious expression has captivated millions for centuries. Leonardo utilized his master 'sfumato' technique—blending transitions seamlessly to erase sharp borders. The subject is widely identified as Italian noblewoman Lisa Gherardini." },
+      { id: "B", title: "The Starry Night", artist: "Vincent van Gogh", year: "1889", story: "Painted from the east-facing window of Vincent's asylum room at Saint-Rémy-de-Provence. It reflects his turbulent psychological health, featuring swirling dynamic celestial configurations, an idealized village, and a fierce dark cypress tree linking the earthly domain directly into the infinite sky." },
+      { id: "C", title: "The Scream", artist: "Edvard Munch", year: "1893", story: "An iconic expressionist representation of pure existential horror. Munch recalled walking at sunset when the sky turned blood red, sensing an infinite scream piercing across nature. The agonizing human figure perfectly isolates modern human anxiety and inner turmoil." },
+      { id: "D", title: "Girl with a Pearl Earring", artist: "Johannes Vermeer", year: "1665", story: "Often referenced as the 'Mona Lisa of the North.' This spectacular Dutch tronie painting does not depict a standard person portrait but a generalized conceptual character wearing an exotic turban and a luminous, beautifully oversized pearl accessory catching ambient interior lighting." },
+      { id: "E", title: "The Persistence of Memory", artist: "Salvador Dalí", year: "1931", story: "A master structural declaration of Surrealism. Dalí introduced his iconic melting pocket watches scattered across a desolate landscape, subverting the absolute rigidity of cosmic time. It beautifully visualizes the deep distortion of space and reality experienced during dream states." },
+      { id: "F", title: "The Kiss", artist: "Gustav Klimt", year: "1908", story: "The high zenith of Klimt's famous Golden Phase. It incorporates shimmering gold leaf, silver, and platinum elements into oil paints. The canvas depicts an intimate embrace between lovers, completely enveloped in intricate ornamental geometric robes reflecting Byzantine mosaic inspirations." },
+      { id: "G", title: "Las Meninas", artist: "Diego Velázquez", year: "1656", story: "An extraordinarily complex layout composition from the Spanish Golden Age. It presents Infanta Margaret Theresa surrounded by her entourage, while Velázquez boldly paints himself working on a massive canvas. A rear mirror complexly reveals the reflection of the King and Queen." },
+      { id: "H", title: "The Night Watch", artist: "Rembrandt van Rijn", year: "1642", story: "Renowned for its colossal scale and revolutionary dynamic deployment of dramatic tenebrism lighting. Rembrandt portrays a civic militia group moving outwards, replacing static classical military line formations with unparalleled cinematic human action, movement, and rich volumetric depth." },
+      { id: "I", title: "The Garden of Earthly Delights", artist: "Hieronymus Bosch", year: "1500", story: "A brilliant, mind-bending triptych alternative reality concept masterwork. The three panels chronicle humanity's progression across Eden, followed by deep surreal indulgence, leading directly to apocalyptic damnation. It is densely packed with highly bizarre psychological imagery." },
+      { id: "J", title: "American Gothic", artist: "Grant Wood", year: "1930", story: "A timeless, highly recognizable emblem of regionalist American art. Inspired by a unique gothic-style cottage in Iowa, Wood painted a stern farmer and his daughter, portraying traditional, highly resilient midwestern spirit and domestic values during a historic economic depression." },
+      { id: "K", title: "The Birth of Venus", artist: "Sandro Botticelli", year: "1485", story: "A magnificent classical masterpiece representing early Italian Renaissance humanism. It beautifully illustrates the mythological goddess Venus emerging gracefully from sea foam on a giant shell, blown safely toward the shore by the wind gods, epitomizing divine neo-platonic beauty." },
+      { id: "L", title: "A Sunday on La Grande Jatte", artist: "Georges Seurat", year: "1886", story: "The defining monument of Pointillism. Seurat meticulously applied millions of microscopic, scientifically pure color dots to the canvas, relying on the viewer's optic nerve to naturally fuse them into cohesive vibrant shades. It tracks Parisian leisure along the River Seine." },
+      { id: "M", title: "The Liberty Leading the People", artist: "Eugène Delacroix", year: "1830", story: "A fierce romanticist flag-bearer of political art. It commemorates the July Revolution, depicting Lady Liberty personified as an undaunted woman charging forward over fallen bodies, holding the French Tricolor aloft to guide citizens of all social classes into freedom." },
+      { id: "N", title: "The Great Wave off Kanagawa", artist: "Katsushika Hokusai", year: "1831", story: "A masterpiece of Japanese ukiyo-e woodblock printing. It frames a monstrous rogue wave threatening fragile boats with Mount Fuji sitting quietly in the distant backdrop. It captures the dramatic relationship between unpredictable nature and transient human life." },
+      { id: "O", title: "The Arnolfini Portrait", artist: "Jan van Eyck", year: "1434", story: "An elite early Netherlandish demonstration of complex spatial geometry and iconography. It documents a wealthy merchant marriage. Van Eyck brilliantly paints a tiny convex mirror in the back, showing the detailed reflection of two additional human witnesses entering the room." },
+      { id: "P", title: "The School of Athens", artist: "Raphael", year: "1511", story: "A pinnacle expression of the High Renaissance fresco style. Located in the Vatican, it portrays classical antiquity's finest philosophers (Plato, Aristotle, Socrates) debating within a vast, perfectly structured linear perspective architectural grid framework." },
+      { id: "Q", title: "Impression, Sunrise", artist: "Claude Monet", year: "1872", story: "The historic canvas that directly birthed the name of the entire Impressionist movement. Monet prioritized raw sensory ambient lighting over explicit sharp physical outlines, using loose brushstrokes to capture a transient morning mist hanging over the port of Le Havre." },
+      { id: "R", title: "The Wanderer above the Sea of Fog", artist: "Caspar David Friedrich", year: "1818", story: "The definitive landscape expression of Romanticism and the concept of the Sublimity of Nature. A lone traveler stands on a jagged cliff edge with his back to the viewer, gazing upon a mysterious, vast blanket of mountain fog, reflecting deep internal contemplation." },
+      { id: "S", title: "Guernica", artist: "Pablo Picasso", year: "1937", story: "An epochal anti-war Cubist monochrome masterpiece. It visualizes the sheer catastrophic devastation inflicted by aerial bombing on the Basque town of Guernica during the Spanish Civil War, utilizing fractured symbolic forms to convey absolute human agony and panic." },
+      { id: "T", title: "The Hay Wain", artist: "John Constable", year: "1821", story: "An iconic, deeply influential English pastoral landscape representation. It illustrates a wooden horse-drawn wagon moving through the River Stour. Constable captured the changing atmospheric conditions and shimmering sky with realistic natural detail." },
+      { id: "U", title: "The Raft of the Medusa", artist: "Théodore Géricault", year: "1819", story: "A massive romanticist composition illustrating a tragic real-life shipwreck disaster. Survivors are arranged in a dramatic, soaring human pyramid pattern, frantically signaling a distant ship on the horizon amid crashing waves, capturing desperation and hope." },
+      { id: "V", title: "Nighthawks", artist: "Edward Hopper", year: "1942", story: "A masterclass in urban isolation and cinematic lighting. It frames a late-night downtown diner viewed through an expansive, seamless glass window pane. The stark interior light spills onto the dark, empty street, illustrating deep modern human loneliness." },
+      { id: "W", title: "The Swing", artist: "Jean-Honoré Fragonard", year: "1767", story: "The ultimate peak of playful, lighthearted Rococo design. A young lady on a swing kicks her shoe off toward a hidden suitor in the bushes, while an elderly figure pulls the ropes. It is rich with elaborate pastel foliage and covert romantic humor." },
+      { id: "X", title: "Whistler's Mother", artist: "James McNeill Whistler", year: "1871", story: "A foundational work of modern American art, technically titled 'Arrangement in Grey and Black No. 1.' It balances precise aesthetic geometry with deep psychological reserve, framing the artist's mother in profile with a remarkably austere, dignified expression." }
+    ];
+
+    function dismissLandingGate() {
+      const gate = document.getElementById('landingGate');
+      const content = document.getElementById('appContent');
+      
+      gate.classList.add('dismissed');
+      content.classList.add('visible');
+    }
+
+    class GalleryEngine {
+      constructor(data) {
+        this.masterpieces = data;
+        this.activeIndex = 0;
+        this.assembleDOMElements();
+        this.generateExhibitionGrid();
+        this.registerEventListeners();
+      }
+
+      assembleDOMElements() {
+        this.grid = document.getElementById('mainGalleryGrid');
+        this.spoliariumBtn = document.getElementById('spoliariumCard');
+        this.overlay = document.getElementById('galleryOverlay');
+        
+        this.imgView = document.getElementById('showcaseImage');
+        this.titleView = document.getElementById('showcaseTitle');
+        this.metaView = document.getElementById('showcaseMeta');
+        this.storyView = document.getElementById('showcaseStory');
+
+        this.btnClose = document.getElementById('closeStageBtn');
+        this.btnPrev = document.getElementById('prevStageBtn');
+        this.btnNext = document.getElementById('nextStageBtn');
+      }
+
+      generateExhibitionGrid() {
+        this.grid.innerHTML = '';
+        const standardCollection = this.masterpieces.slice(1);
+
+        standardCollection.forEach((item, index) => {
+          const actualCollectionIndex = index + 1; 
+          const itemNode = document.createElement('article');
+          itemNode.className = 'frame-wrapper';
+          itemNode.innerHTML = `
+            <div class="royal-lamp"></div>
+            <div class="painting-card" data-idx="${actualCollectionIndex}">
+              <img src="${item.id}.jpg" alt="${item.title}" loading="lazy">
+            </div>
+            <div class="museum-label">
+              <h3>${item.title}</h3>
+              <p>${item.artist}</p>
+            </div>
+          `;
+          this.grid.appendChild(itemNode);
+        });
+      }
+
+      registerEventListeners() {
+        this.spoliariumBtn.addEventListener('click', () => {
+          this.activeIndex = 0;
+          this.displayStage();
+        });
+
+        this.grid.addEventListener('click', (e) => {
+          const targetCard = e.target.closest('.painting-card');
+          if (targetCard) {
+            this.activeIndex = parseInt(targetCard.getAttribute('data-idx'), 10);
+            this.displayStage();
+          }
+        });
+
+        this.btnClose.addEventListener('click', () => this.hideStage());
+        this.btnNext.addEventListener('click', () => this.traverse(1));
+        this.btnPrev.addEventListener('click', () => this.traverse(-1));
+
+        this.overlay.addEventListener('click', (e) => {
+          if (e.target === this.overlay) this.hideStage();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (!this.overlay.classList.contains('active')) return;
+          if (e.key === 'Escape') this.hideStage();
+          if (e.key === 'ArrowRight') this.traverse(1);
+          if (e.key === 'ArrowLeft') this.traverse(-1);
+        });
+      }
+
+      displayStage() {
+        this.syncStageMetadata();
+        this.overlay.classList.add('active');
+      }
+
+      hideStage() {
+        this.overlay.classList.remove('active');
+      }
+
+      traverse(direction) {
+        this.activeIndex += direction;
+        if (this.activeIndex >= this.masterpieces.length) this.activeIndex = 0;
+        if (this.activeIndex < 0) this.activeIndex = this.masterpieces.length - 1;
+        this.syncStageMetadata();
+      }
+
+      syncStageMetadata() {
+        const currentData = this.masterpieces[this.activeIndex];
+        this.imgView.src = `${currentData.id}.jpg`;
+        this.imgView.alt = currentData.title;
+        this.titleView.innerText = currentData.title;
+        this.metaView.innerHTML = `${currentData.artist} &bull; ${currentData.year}`;
+        this.storyView.innerText = currentData.story;
+        this.storyView.scrollTop = 0;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new GalleryEngine(masterpiecesData);
+    });
+  </script>
+</body>
+</html>
